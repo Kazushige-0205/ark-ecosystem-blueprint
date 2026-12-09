@@ -14,36 +14,48 @@
 
 ### 1.1 全体システムトポロジー
 
-```mermaid
+~~~mermaid
 flowchart TB
+    subgraph ATLAS_LAYER["Meta-Governance Layer"]
+        ATLAS["共創生態系Atlas<br/>上位統合地図・3層進化リズム・一方向フィルター"]
+    end
+
     subgraph OS_LAYER["AI Co-Creation Layer (Gemini Fixed Cockpits & Gems)"]
         direction LR
-        ARK["Ark (個人思考脳)<br/>制御1 [00_MCP] + 実行12<br/>定期タスク15本"]
-        BRIDGE["Bridge (法人実行脳)<br/>制御1 [00_MCP] + 基幹4 + PJ4 + 遊撃1<br/>配膳タスク9本"]
+        ARK["Ark (個人思考脳)<br/>制御1 [00_MCP] + 実行12"]
+        BRIDGE["Bridge (法人実行脳)<br/>制御1 [00_MCP] + 基幹4 + PJ4 + 遊撃1"]
         ASTRO["Astrolabe (学習伴走OS)<br/>Compass (戦略参謀) / Sextant (探究チューター)"]
     end
 
     subgraph SSOT_LAYER["SSOT & Registry Layer (Google Docs / Sheets / Keep)"]
         direction LR
         DOCS["Tier 1 / Tier 2 正本Doc群<br/>憲法・設計マスター・Gem正本"]
-        HUBS["動的レジストリ (Sheets)<br/>Automation Hub / IBL_Automation_Hub<br/>Thread_Load_Log"]
-        STOCK["連邦知識ストック (Sheets / Keep)<br/>Keep (4ラベル) → Ark_Knowledge_Stock<br/>Bridge_Knowledge_Stock (相互Read-Only)"]
+        HUBS["動的レジストリ (Sheets)<br/>Automation Hub / IBL_Automation_Hub"]
+        STOCK["連邦知識ストック (Sheets / Keep)<br/>Keep → Ark_Knowledge_Stock / Bridge_Knowledge_Stock"]
     end
 
     subgraph ENGINE_LAYER["Sensory & Async Engine Layer (Stateless GAS & Local Batch)"]
         direction LR
         DISP["Crystal_Dispatcher (毎分)<br/>Discord中継 + Notion武器庫同期"]
-        SYNC["同期・集約GAS群 (日次・半月次)<br/>YNU_Strategic_Hub_Engine<br/>IBL_Executive_Sync / Archive / 再浮上"]
+        SYNC["同期・集約GAS群 (日次・半月次)<br/>YNU_Strategic_Hub_Engine / IBL_Executive_Sync"]
         VOX["音読パイプライン<br/>Windows bat (robocopy) → BufferToMaster"]
+    end
+
+    subgraph BCP_LAYER["Portability & BCP Layer (72h Recovery)"]
+        direction LR
+        OD["OneDrive 1TB (BCP_Vault)<br/>rclone 隔週同期 ＋ 四半期Takeout"]
+        GH["GitHub Private Vault<br/>AI移植Boot Pack / 全体索引 / .bat"]
+        RB["A4 1枚復旧ランブック<br/>物理キー分離・印刷保管"]
     end
 
     subgraph FIELD_LAYER["Output & Living Field Layer"]
         direction LR
-        DISCORD["Discord 3サーバー (全29ch)<br/>事業・経営(8) / 知的探究(10) / 学習(11)"]
+        DISCORD["Discord 3サーバー (全29ch)<br/>事業・経営 / 知的探究 / 学習"]
         NOTION["Notion 学習ハブ (3DB連携)<br/>Dashboard / 知の武器庫 / Quest & Tasks"]
         HUMAN["人間の意思決定・生身の現場<br/>夜の対話 / 経営判断 / 地域拠点"]
     end
 
+    ATLAS -.->|"全体統治・一方向防波堤"| OS_LAYER
     ARK <--> DOCS
     ARK <--> HUBS
     ARK <--> STOCK
@@ -54,21 +66,20 @@ flowchart TB
 
     ARK -->|"Buffer追記 / L1"| DISP
     BRIDGE -->|"1行TSV手動投入"| DISP
-    STOCK -.->|"閲覧専用オンデマンド検索"| ARK
-    STOCK -.->|"閲覧専用オンデマンド検索"| BRIDGE
-
     DISP --> DISCORD
     DISP -->|"YSH Vault自動同期"| NOTION
-    SYNC -->|"Current Context同期"| DOCS
-    SYNC -->|"配膳プロンプト通知"| DISCORD
-    SYNC -->|"タイムカプセル再浮上"| DISCORD
+    SYNC --> DOCS
+    SYNC --> DISCORD
     VOX --> HUBS
+
+    SSOT_LAYER -->|"rclone 隔週Pull"| OD
+    DOCS -->|"四半期Push"| GH
+    BCP_LAYER -.->|"単一障害点時の72h緊急復旧"| HUMAN
 
     DISCORD --> HUMAN
     NOTION <--> HUMAN
     HUMAN -->|"意志による承認・投下"| OS_LAYER
-```
-
+~~~
 ### 1.2 3大OSの責務・境界・接続プロトコル比較
 
 | 属性 | Ark（個人思考脳） | Bridge（法人実行脳） | Astrolabe（学習伴走OS） |
@@ -284,3 +295,18 @@ stateDiagram-v2
 | **毎分トリガーの一過性500エラー** | 複雑なリトライ機構を組まず、ゼロI/Oアーリーリターン＋次回自動回復を信頼し、エラー通知頻度を週1回へ低減 | 厳密なリアルタイム保証より、コードの簡素性と人間の認知ノイズ遮断を優先 |
 | **法人環境でのKeep API非対応** | Bridge側のみKeepをバイパスし、AI出力の7列単一TSVをスプレッドシートへ直接貼付する1段階代謝へ簡素化 | 個人Arkと手順は非対称になるが、人間に二重コピペを強いる摩擦を排除 |
 | **AIの要約・省略バイアスとネスト破綻** | `Silent Preflight` 宣言、章・関数単位の完全出力、L2カプセルの4連以上バッククォート（````）囲み、共通運用コア6点の強制転写 | 1ターンの出力トークンは増えるが、コピペ破損と相転移時のルール忘却をゼロ化 |
+
+## 8. 共創生態系Atlas（上位統合地図＆一方向フィルター：2026年12月整備）
+
+Ark・Bridge・Astrolabe の3生態系と次世代の自己決定コンパスを俯瞰する上位の統合地図として「共創生態系Atlas」を位置づけている。
+
+1. **3層進化リズム**: 週次（R&D実装・検証）⇄ 隔週（全体統治レビュー）⇄ 四半期（長期アーキテクチャ棚卸し）の3層サイクルで更新する。
+2. **一方向フィルター（防波堤）**: 事業側の繁忙感・プレッシャーやシステム内部用語を次世代・教育領域側へ逆流させず、抽象化・精製された構造的知見のみを還流させる非対称境界を保持する。
+
+## 9. ポータビリティ＆BCP 3本柱アーキテクチャ（2026年12月実装）
+
+単一プラットフォーム（Google / Gemini）の停止・ロックアウト時にも知性生態系と実務を72時間以内に再建できるよう、以下の3本柱による非依存ポータビリティ層を実装している。
+
+1. **柱1：非依存クラウド複製（rclone ＋ 四半期アーカイブ）**: 個人・法人のGoogle Drive領域を専用OAuthクライアント経由の `rclone` バッチで隔週同期し、別クラウド（OneDrive 1TB）へ変換済み複製を保持する（四半期ごとにフルアーカイブを取得）。
+2. **柱2：AI文脈・設計図のポータブル保全（Private Git Vault）**: プラットフォーム非依存のMarkdown形式で「AI移植用ブートパック」「全体索引」「自動化スクリプト」をGitHub非公開リポジトリへ格納し、他社AI（Claude / ChatGPT / ローカルLLM）へ即座に文脈移植できる状態を維持する。
+3. **柱3：物理キー分離とA4 1枚復旧ランブック**: パスワードやリカバリーコード本体はGit・通常クラウドから完全分離し、72時間復旧手順と手書きメモ欄を備えたA4 1枚印刷用ランブックで物理保全する。
