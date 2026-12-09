@@ -55,7 +55,8 @@ flowchart TB
         HUMAN["人間の意思決定・生身の現場<br/>夜の対話 / 経営判断 / 地域拠点"]
     end
 
-    ATLAS -.->|"全体統治・一方向防波堤"| OS_LAYER
+    ATLAS -.->|"全体俯瞰・一方向防波堤（繁忙感の逆流遮断）"| OS_LAYER
+    OS_LAYER -.->|"探究・R&D知見の精製還流（週次・隔週）"| ATLAS
     ARK <--> DOCS
     ARK <--> HUBS
     ARK <--> STOCK
