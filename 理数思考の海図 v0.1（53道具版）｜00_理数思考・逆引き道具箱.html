@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>理数思考の海図 v0.1（53道具版）｜00_理数思考・逆引き道具箱</title>
+<style>
+  :root {
+    --bg-ocean: #F4EFE6;
+    --bg-paper: #FAF7F2;
+    --bg-card: #FFFFFF;
+    --ink-main: #1C2636;
+    --ink-sub: #536073;
+    --ink-muted: #7C8798;
+    --border-soft: #DFD6C7;
+    --border-strong: #C5B8A2;
+    --math: #1E3A8A;
+    --math-soft: #E8EEF9;
+    --phys: #B45309;
+    --phys-soft: #FEF3C7;
+    --chem: #047857;
+    --chem-soft: #D1FAE5;
+    --cross: #8B5E1A;
+    --cross-soft: #FBF1DA;
+    --route-solid: #1E3A8A;
+    --route-dashed: #B45309;
+    --accent: #274472;
+    --shadow-sm: 0 2px 8px rgba(28, 38, 54, 0.06);
+    --shadow-md: 0 8px 24px rgba(28, 38, 54, 0.10);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-ocean);
+    color: var(--ink-main);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Inter", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 16px 18px 28px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 14px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--ink-main);
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  }
+  .title-block p {
+    margin: 4px 0 0;
+    font-size: 0.82rem;
+    color: var(--ink-sub);
+  }
+  .stats-pill {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pill {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    color: var(--ink-sub);
+    font-weight: 600;
+  }
+  .pill strong { color: var(--ink-main); }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .filter-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-right: 3px;
+  }
+  .btn-chip {
+    border: 1px solid var(--border-soft);
+    background: var(--bg-card);
+    color: var(--ink-sub);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-chip:hover {
+    border-color: var(--accent);
+    color: var(--ink-main);
+  }
+  .btn-chip.active {
+    background: var(--ink-main);
+    color: #FFFFFF;
+    border-color: var(--ink-main);
+  }
+  .btn-chip.active-math { background: var(--math); color: #fff; border-color: var(--math); }
+  .btn-chip.active-phys { background: var(--phys); color: #fff; border-color: var(--phys); }
+  .btn-chip.active-chem { background: var(--chem); color: #fff; border-color: var(--chem); }
+  .btn-chip.active-cross { background: var(--cross); color: #fff; border-color: var(--cross); }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-math { background: var(--math); }
+  .dot-phys { background: var(--phys); }
+  .dot-chem { background: var(--chem); }
+  .dot-cross { background: var(--cross); }
+
+  .search-wrap {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 220px;
+    max-width: 340px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 6px 11px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--ink-main);
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(39, 68, 114, 0.14);
+  }
+  .btn-reset {
+    border: 1px solid var(--border-soft);
+    background: transparent;
+    color: var(--ink-sub);
+    font-size: 0.74rem;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-reset:hover { background: var(--bg-card); color: var(--ink-main); }
+
+  /* Main Layout */
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1040px) {
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Chart Panel */
+  .chart-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+  .chart-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 0 4px;
+  }
+  .island-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .route-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    color: var(--ink-sub);
+    cursor: pointer;
+    user-select: none;
+    background: var(--bg-card);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-soft);
+  }
+  .svg-wrap {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.55), transparent 50%),
+      radial-gradient(circle at 80% 75%, rgba(226, 216, 198, 0.45), transparent 55%),
+      #F1EBE0;
+    border: 1px solid #DDD2C0;
+  }
+  svg#chartSvg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 9px;
+    padding: 6px 6px 0;
+    font-size: 0.73rem;
+    color: var(--ink-sub);
+    border-top: 1px dashed var(--border-soft);
+  }
+  .legend-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .line-sample {
+    width: 22px;
+    height: 2px;
+    display: inline-block;
+  }
+  .line-solid { background: var(--route-solid); }
+  .line-dashed {
+    border-top: 2px dashed var(--route-dashed);
+    height: 0;
+  }
+
+  /* Clinical Card Panel (Right) */
+  .detail-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 16px 18px 18px;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 14px;
+  }
+  .detail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .id-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 6px;
+    color: #fff;
+  }
+  .sub-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .lvl-badge {
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #F1EFEA;
+    color: var(--ink-sub);
+    border: 1px solid var(--border-soft);
+  }
+  .island-tag {
+    font-size: 0.73rem;
+    color: var(--ink-sub);
+    margin: 2px 0 0;
+    font-weight: 600;
+  }
+
+  .mode-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #F8F5EE;
+    border: 1px solid var(--border-soft);
+    border-radius: 9px;
+    padding: 6px 10px;
+    margin-bottom: 12px;
+    font-size: 0.73rem;
+    color: var(--ink-sub);
+  }
+  .mode-actions {
+    display: flex;
+    gap: 5px;
+  }
+  .btn-mini {
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    color: var(--ink-main);
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .btn-mini:hover { background: var(--ink-main); color: #fff; border-color: var(--ink-main); }
+
+  /* 3-Step Reveal Layers */
+  .layer-box {
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    background: #FDFBF7;
+    transition: all 0.18s ease;
+  }
+  .layer-box.layer-cue {
+    background: #FFFDF8;
+    border-left: 4px solid var(--accent);
+  }
+  .layer-box.layer-trigger {
+    background: #F5F8FD;
+    border-left: 4px solid var(--math);
+  }
+  .layer-box.layer-essence {
+    background: #FAF8F3;
+    border-left: 4px solid #64748B;
+  }
+  .layer-box.layer-horizon {
+    background: #FBF6EA;
+    border-left: 4px solid var(--cross);
+  }
+  .layer-label {
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .layer-text {
+    font-size: 0.87rem;
+    color: var(--ink-main);
+    margin: 0;
+  }
+  .layer-text.trigger-text {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #142850;
+  }
+  .source-meta {
+    margin-top: 7px;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    border-top: 1px dashed var(--border-soft);
+    padding-top: 6px;
+  }
+
+  .btn-reveal {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px dashed var(--border-strong);
+    background: #F7F3EA;
+    color: var(--ink-main);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: all 0.16s ease;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .btn-reveal:hover {
+    background: #EDE5D6;
+    border-color: var(--accent);
+  }
+  .btn-reveal span.hint {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--ink-sub);
+  }
+
+  /* Connected Routes Section */
+  .routes-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .routes-title {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-sub);
+    margin: 0 0 7px;
+  }
+  .route-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .route-chip {
+    border: 1px solid var(--border-soft);
+    background: #FAF7F2;
+    color: var(--ink-main);
+    font-size: 0.74rem;
+    padding: 4px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.14s ease;
+  }
+  .route-chip:hover {
+    border-color: var(--accent);
+    background: #EEF3FA;
+    transform: translateY(-1px);
+  }
+  .route-chip.jump {
+    border-style: dashed;
+    border-color: #C78A3B;
+    background: #FDF8EC;
+  }
+  .route-chip.jump:hover {
+    background: #FCEFD4;
+  }
+  .empty-note {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  /* SVG node styling */
+  .node-g { cursor: pointer; }
+  .node-g .node-circle { transition: transform 0.15s ease, opacity 0.18s ease; }
+  .node-g:hover .node-halo { opacity: 0.35; }
+  .node-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .island-title-svg {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-weight: 700;
+    fill: #2B394F;
+    pointer-events: none;
+  }
+  .island-sub-svg {
+    font-size: 10px;
+    fill: #6A7688;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="header">
+    <div class="title-block">
+      <h1>理数思考の海図 v0.1（53道具版）</h1>
+      <p>『00_理数思考・逆引き道具箱』から立ち上げた、思考諸島 × 標高 × 航路のインタラクティブ海図（v0.1・2026/12/23）</p>
+    </div>
+    <div class="stats-pill" id="statsPill"></div>
+  </header>
+
+  <section class="toolbar" aria-label="フィルタと検索">
+    <div class="filter-group" id="subjectFilters">
+      <span class="filter-label">科目</span>
+      <button class="btn-chip active" data-subject="ALL">すべて (53)</button>
+      <button class="btn-chip" data-subject="数学"><span class="dot dot-math"></span>数学 (30)</button>
+      <button class="btn-chip" data-subject="物理"><span class="dot dot-phys"></span>物理 (11)</button>
+      <button class="btn-chip" data-subject="化学"><span class="dot dot-chem"></span>化学 (10)</button>
+      <button class="btn-chip" data-subject="横断"><span class="dot dot-cross"></span>横断 (2)</button>
+    </div>
+
+    <div class="filter-group" id="levelFilters">
+      <span class="filter-label">標高</span>
+      <button class="btn-chip active" data-level="ALL">全層</button>
+      <button class="btn-chip" data-level="1">L1 定義の再点灯</button>
+      <button class="btn-chip" data-level="2">L2 運用の型</button>
+      <button class="btn-chip" data-level="3">L3 越境・稜線</button>
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="詰まりのサイン・合言葉・先の景色を検索…">
+      <button id="resetBtn" class="btn-reset" type="button">解除</button>
+    </div>
+  </section>
+
+  <main class="main-grid">
+    <section class="chart-card">
+      <div class="chart-topbar">
+        <div class="island-tabs" id="islandTabs"></div>
+        <label class="route-toggle">
+          <input type="checkbox" id="showAllRoutesToggle">
+          全航路を薄く表示
+        </label>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="chartSvg" viewBox="0 0 1160 720" role="img" aria-label="理数思考の海図"></svg>
+      </div>
+
+      <div class="legend-bar">
+        <div class="legend-group">
+          <span class="legend-item"><span class="dot dot-math"></span>数学</span>
+          <span class="legend-item"><span class="dot dot-phys"></span>物理</span>
+          <span class="legend-item"><span class="dot dot-chem"></span>化学</span>
+          <span class="legend-item"><span class="dot dot-cross"></span>横断</span>
+        </div>
+        <div class="legend-group">
+          <span class="legend-item"><span class="line-sample line-solid"></span>同型・双対航路</span>
+          <span class="legend-item"><span class="line-sample line-dashed"></span>単元・科目越境ジャンプ</span>
+          <span class="legend-item">等高線：外縁 L1 → 中腹 L2 → 山頂 L3</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="detail-card" id="detailPanel" aria-live="polite"></aside>
+  </main>
+</div>
+
+<script>
+const ISLANDS = [
+  { id: 'invariant', name: '① 不変量・基底・次元の諸島', sub: '保存則・座標独立・自由度', cx: 235, cy: 195, rx: 185, ry: 138, fill: '#EAE3D5' },
+  { id: 'symmetry',  name: '② 対称性・双対の諸島',       sub: '群・中項・対称圧縮',       cx: 925, cy: 195, rx: 185, ry: 138, fill: '#E8E3D9' },
+  { id: 'calculus',  name: '③ 差分・変化・積分の諸島',   sub: '極値・塊積分・運動と仕事', cx: 580, cy: 365, rx: 190, ry: 142, fill: '#ECE5D7' },
+  { id: 'discrete',  name: '④ 離散・剰余・構造分解の諸島', sub: '整数論・電子論・骨格分類', cx: 245, cy: 545, rx: 190, ry: 138, fill: '#E7E2D6' },
+  { id: 'verify',    name: '⑤ 次元・極限・検算の灯台群', sub: '単位約分・極限チェック',   cx: 915, cy: 545, rx: 182, ry: 135, fill: '#EAE4D8' }
+];
+
+const TOOLS = [
+  // ① 不変量・基底・次元の諸島 (11)
+  { id:'S-001', sub:'数学', island:'invariant', lvl:3, cue:'途中照合で文字の値が模範解答と違って見える（基準点の置き方の違い）', trigger:'座標に依存しない不変量（定数項など）が出るまで、あと2〜3行押し切ってから照合する', essence:'基準点の平行移動で途中の文字係数は変わるが、最小値や定数項などの幾何学的不変量は必ず一致する', src:'ベクトルにおける基準点変換と座標不変量', horizon:'線形代数の基底変換・座標変換における不変量（物理のゲージ不変性にも直結）' },
+  { id:'S-014', sub:'数学', island:'invariant', lvl:3, cue:'2つのベクトルが連立拘束で複雑に絡み合い見通しが立たない', trigger:'基底変換（置換 x＝a+2b, y＝2a-b）で独立な単位ベクトルへ変数分離する', essence:'拘束条件そのものを新しい基底に選ぶことで、絡み合った連立条件が「独立な単位ベクトル」という自由な世界へ解き放たれる', src:'連立ベクトル拘束条件の基底変換による変数分離', horizon:'線形代数の基底変換・固有座標系による連成振動の対角化' },
+  { id:'S-020', sub:'数学', island:'invariant', lvl:2, cue:'同じベクトルを2通りで表して係数比較するとき、一次独立の条件を曖昧に書く', trigger:'平面は「0でなく平行でない」、空間は「同じ平面上にない（非共面）」と次元に合う一次独立を宣言', essence:'座標表現の一意性は次元に対応した基底の一次独立性が初めて保証するため、2次元条件を3次元へ誤用しない境界チェックが不可欠', src:'平面・空間ベクトルの一次独立条件と係数比較', horizon:'線形代数の基底・次元定理・線形独立性（行列式≠0）' },
+  { id:'S-021', sub:'数学', island:'invariant', lvl:2, cue:'ベクトルで交点を求める連立方程式が「不定（0=0）」になって行き詰まる', trigger:'同じ直線上の情報を重複消費していないか疑い、独立な拘束（中点＋垂直内積0など）を1本ずつ立てる', essence:'同じ自由度1の直線を2通りで表して等置すると恒等式0=0になるため、直交する独立条件（垂直二等分線＝中点＋直角）で自由度を潰す', src:'ベクトル交点・垂直二等分線における独立拘束の立式', horizon:'線形方程式系のランク（階数）と解空間の次元' },
+  { id:'S-025', sub:'数学', island:'invariant', lvl:3, cue:'軌跡問題でパターン暗記に頼り、初見の空間軌跡で何本式を立てればよいか迷う', trigger:'「残る自由度（図形の次元）＝変数の数−独立な方程式の数」を設計図に媒介変数を消去する', essence:'3次元空間で点・曲線・曲面を定めるのは独立な拘束式の本数であり、自由度勘定を軸にすると未知数の消去手順が一本道になる', src:'空間における通過軌跡と残る自由度（次元）の勘定', horizon:'多様体の次元・陰関数定理・解析力学の拘束条件と一般化座標' },
+  { id:'S-029', sub:'物理', island:'invariant', lvl:3, cue:'万有引力 U＝-GMm/r の負号や電位 V が天下り暗記になり直感とつながらない', trigger:'無限遠基準の準静的ブレーキ仕事として捉え、重力場とクーロン場（電位＝空間の標高）を同型写像で統一する', essence:'距離の逆2乗則に従う保存力場では無限遠を0と定義した仕事積分でポテンシャルが定まり、力学の重力場と電磁気の電位が完全同型になる', src:'万有引力ポテンシャルと静電ポテンシャル（電位）の同型構造', horizon:'ベクトル解析の保存場（F＝-∇U）・ガウスの法則とポアソン方程式' },
+  { id:'S-030', sub:'物理', island:'invariant', lvl:2, cue:'気体の状態変化で PV＝nRT を2本立てて1文字ずつ代入し計算ミス・丸め誤差が出る', trigger:'不変量（nR）を辺々割って一発消去し、途中数値は丸めず分数・文字のまま残して R 等を約分相殺する', essence:'変化前後で保存される nR を割り算で消去すれば連立代入が不要になり、丸め前の分数保持により気体定数 R の約分構造が自然に回収される', src:'理想気体の状態変化における不変量消去と分数保持', horizon:'熱力学の状態量（完全微分）・無次元化とスケーリング解析' },
+  { id:'S-031', sub:'物理', island:'invariant', lvl:1, cue:'ひも吊り時（浮力の反作用）と底面着地時（球の重力）で説明の主語が変わってモヤモヤする', trigger:'水深による静水圧 p＝ρhg 単一原理で統一し、底面着地時の「浮力＋垂直抗力＝重力」相殺を見抜く', essence:'浮力の正体は下面と上面の水圧差であり、底面着地時は底面への水圧増分（浮力の反作用）と垂直抗力の反作用が足し合わさって厳密に球の重力へ一致する', src:'水中物体・台ばかりの目盛りにおける静水圧と浮力の反作用', horizon:'流体力学のオイラー方程式・パスカルの原理と応力テンソル' },
+  { id:'S-037', sub:'物理', island:'invariant', lvl:1, cue:'屈折の法則の分子分母（n₁/n₂ vs sinθ₁/sinθ₂）をうっかり逆にする', trigger:'絶対屈折率 n＝「真空に対するブレーキ倍率」と捉え、保存形 n₁sinθ₁＝n₂sinθ₂ の対称式で記憶ゼロにする', essence:'波面の共通斜辺から v₁/sinθ₁＝v₂/sinθ₂ が導かれ、n＝c/v を代入した積の保存形にすれば媒質1と2の対称性から分子分母の取り違えが構造的に消える', src:'波の屈折法則の対称保存形と絶対屈折率の物理像', horizon:'フェルマーの原理（最小時間の変分原理）・電磁気学のマクスウェル方程式' },
+  { id:'S-040', sub:'化学', island:'invariant', lvl:1, cue:'未定係数法や燃焼分析の計算手順がただの代数パズルに見えて立式根拠が曖昧になる', trigger:'原子保存則（反応前後で各原子の mol は不変）を唯一の根拠にし、CO₂・H₂Oから元のC・H質量を逆算追跡する', essence:'未定係数法の連立方程式も元素分析も「粒子（原子）の総数は反応前後で消滅しない」という単一の保存則から導かれる線形連立系である', src:'未定係数法と炭化水素の元素分析における原子保存則', horizon:'線形代数の同次連立方程式（化学量論行列の核空間）・分析化学' },
+  { id:'S-045', sub:'横断', island:'invariant', lvl:3, cue:'複雑な系や思考の広がりを単なる点の要約で捉えて構造を見失う', trigger:'一次独立な基底とSpan（到達可能領域）・活性化と抑制の速度差という数理レンズで現象の骨格を抽出する', essence:'最小限の独立基底を固定すれば到達可能空間の広がりが見え、拡散速度差（Dv≫Du）の視点は自己組織化や秩序形成の一般原理を照らし出す', src:'反応拡散系・基底とSpanによる複雑系の構造抽出', horizon:'偏微分方程式（パターン形成）・線形代数と情報理論の越境応用' },
+
+  // ② 対称性・双対の諸島 (10)
+  { id:'S-005', sub:'数学', island:'symmetry', lvl:2, cue:'放物線の2接線の直交条件で接点座標を泥臭く展開して計算量が増える', trigger:'微分係数 f\'(t) 直結＋解と係数の関係（さらに準線定理で検算）', essence:'接点tを解かずに2次方程式の解と係数の関係へ直結させることで、有理化や根号展開を丸ごと回避できる', src:'放物線の直交2接線と解と係数の関係', horizon:'代数幾何の対称式・2次曲線の焦点と準線（光学的反射特性）' },
+  { id:'S-006', sub:'数学', island:'symmetry', lvl:2, cue:'絶対値の中に動く積分変数と外部パラメータの2文字が混ざって混乱する', trigger:'ランナー（動く文字）と観測者（止まる文字）を分離し、偶関数性＋境界分割で仕留める', essence:'外側の関数と内側の被積分関数を階層分離し、対称性で探索範囲を半減してから区間境界の符号反転で分割すると論理破綻が起きない', src:'絶対値を含む定積分の最小化（動く変数と定数の分離）', horizon:'大学解析学の「積分記号下の微分（ライプニッツの法則）」・測度論' },
+  { id:'S-016', sub:'数学', island:'symmetry', lvl:2, cue:'外接円の中心 O とベクトル条件が絡み、図形と代数のどちらで攻めるか迷う', trigger:'外心＝3頂点等距離・外心＝重心⇒正三角形の幾何点火＋ベクトル2乗展開（余弦定理）の二刀流', essence:'幾何の定義で対称性・長さに点火し、ベクトル2乗展開という代数エンジンを重ねると、幾何と代数が立体的に検算し合う', src:'外心・重心と単位円上ベクトルの幾何×代数接続', horizon:'ユークリッド幾何学と線形代数（計量ベクトル空間）の同型対応' },
+  { id:'S-018', sub:'数学', island:'symmetry', lvl:1, cue:'円周上を動く点Cの角や面積最大値で場合分け漏れや過剰な微分計算に走る', trigger:'円周角の優弧・劣弧2値性（θと180°-θ）を押さえ、垂直二等分線×接線で面積最大を一撃確定', essence:'弦に対する円周角は表裏の2値をもち、底辺固定の三角形の最大高さは弦の垂直二等分線と円の交点（平行接線の接点）で幾何的に即決する', src:'円周角の2値性と外接円上の三角形面積最大', horizon:'変分法・等周問題（幾何学的最適化）' },
+  { id:'S-022', sub:'数学', island:'symmetry', lvl:1, cue:'最小値問題で相加・相乗平均をいつ引き抜けばよいか気づけない', trigger:'3つのサイン（①正の数、②和の最小・積の最大、③掛け合わせると文字が約分で消える逆数ペア）で抜く', essence:'(√a-√b)²≧0 の非負性から和を積で下から抑える構造上、積が定数になる逆数ペアと等号成立条件の確認が発動の合図になる', src:'逆数ペア構造をもつ最小値問題と相加・相乗平均', horizon:'凸解析・イェンセンの不等式・熱力学の平衡条件' },
+  { id:'S-024', sub:'数学', island:'symmetry', lvl:2, cue:'空間座標の計算で媒介変数や通分が増えて式が煩雑になる', trigger:'内積の「図形定義＝成分計算」2通り接続＋図形の対称性（正三角形の垂線＝中点）で一拍の引き算', essence:'同じ内積を幾何と代数で等置して未知数を1つずつ確定し、対称性から垂線の足が中点であることを見抜けば媒介変数計算を丸ごと消せる', src:'正四面体など対称空間図形の座標設定と垂線の足', horizon:'群論（正多面体群の対称性）・直交射影と正規直交基底' },
+  { id:'S-041', sub:'化学', island:'symmetry', lvl:1, cue:'立体異性体の見分け方テクニックに頼って「？」が残り、対称性の見落としが起きる', trigger:'価標全展開（C4・N3・O2・H1）で等価原子団を可視化し、π結合回転障壁＋両端非対称（P≠Q∩R≠S）の2階層で判定する', essence:'省略構造式を全展開すると原子団の対称性が一目で確定し、物理的回転ロック（π結合のp軌道重なり）と幾何学的非対称条件を混同せず判定できる', src:'シス-トランス異性体・不斉炭素原子の価標展開と非対称判定', horizon:'量子化学の分子軌道論（σ/π結合）・立体化学と群論的対称性（キラリティ）' },
+  { id:'S-049', sub:'数学', island:'symmetry', lvl:3, cue:'3数が等差数列・等比数列をなす条件で、公差 d や公比 r を置いて文字が増え、符号や大小の場合分けが膨らむ', trigger:'等差中項 2y＝x＋z ／ 等比中項 y²＝xz を先に起動し、文字を増やさず「どれが中央に来るか」だけで切る', essence:'公差 d や公比 r の消去は常に中央の項を軸とした等式（等差＝相加平均、等比＝相乗平均）に帰着する。特に3数の並び替え問題は、全6通りや符号分岐ではなく「中央の1つ（3通り）」と逆順の対称性で最小限に圧縮できる', src:'等差中項・等比中項を起点とした3数列条件の圧縮', horizon:'線形平均（算術平均）と対数平均（幾何平均）の双対性・相加相乗平均不等式（S-022）との接続' },
+  { id:'S-050', sub:'数学', island:'symmetry', lvl:2, cue:'場合分けを対称性で半分に削ったはずなのに、条件（a≠b≠c 等）の落とし穴や符号・矛盾箇所の記述で減点される', trigger:'①「逆順／文字入替で同型」なら代表1本＋回収の1行で閉じる ②「相異なる」は a≠b, b≠c, c≠a と書き、矛盾対象を名指しする', essence:'公差 d の符号反転（逆順）や対称式における文字入替は解の集合を変えないため計算量を半減できるが、記号 a≠b≠c は a＝c を排除できない。根拠を正確に指すと論理破綻が消える', src:'対称性による場合分け半減と「相異なる」条件の厳密記述', horizon:'群論（置換群・対称性による軌道分解）・形式論理の推移律（≠は推移律を満たさない）' },
+  { id:'S-051', sub:'数学', island:'symmetry', lvl:3, cue:'数列や図形などの別単元で「x＋y＝定数」と「xy＝定数」が同時に現れ、1文字代入だけで処理しようとしている', trigger:'「和と積が揃った！」を合図に、単元をまたいで t²−(和)t＋(積)＝0 の2解へ越境接続する', essence:'1文字消去（y＝p−x の代入）は常に t²−pt＋q＝0 と同値だが、2次方程式の解として見直すことで「実数解条件（判別式 D≧0）」や「重解（x＝y）の即検知」が一目で立ち上がり、対称な2数の処理が1行へ圧縮される', src:'和と積が揃う対称2数の2次方程式への越境接続', horizon:'基本対称式とニュートンの恒等式・ガロア理論（根と係数の対称構造）' },
+
+  // ③ 差分・変化・積分の諸島 (11)
+  { id:'S-002', sub:'数学', island:'calculus', lvl:3, cue:'等差数列と等比数列が混ざった3項から条件を絞る', trigger:'2階差分で等差（1次式）を丸ごと落とし、等比パートだけ浮かび上がらせる', essence:'等差数列（1次多項式）は1階差分で定数、2階差分で0に消滅する一方、等比数列は差分をとっても等比構造が保たれる', src:'等差数列と等比数列が混在する漸化・3項関係', horizon:'差分方程式・微分作用素（多項式を微分で消して指数関数だけ残す構造と同型）' },
+  { id:'S-004', sub:'数学', island:'calculus', lvl:2, cue:'3次方程式が「ただ1つの実数解」をもつ条件で文字定数の大小迷路に陥る', trigger:'単調相（極値なし・重解含む）と二峰相（極値の積＞0）の2大分岐へ帰着', essence:'3次関数のグラフ形状は導関数D≦0の単調相か、2極値が同符号（f(α)f(β)＞0）の二峰相の2通りしかなく、大小場合分けを幾何不変量で圧縮できる', src:'3次関数の接線本数と実数解の個数分類', horizon:'実解析の臨界点解析・カタストロフィー理論の分岐構造' },
+  { id:'S-007', sub:'数学', island:'calculus', lvl:1, cue:'面積求積で「上・下」「縦・横」という視覚的・相対的表現に頼って符号が曖昧になる', trigger:'開区間の定符号性を示し、「絶対値の積分＝積分の絶対値」で客観測度化する', essence:'交点以外の開区間で被積分関数の符号が変わらない（定符号）ことを論証すれば、主観的な上下判断なしに ∫|f|dx＝|∫fdx| が厳密に成立する', src:'放物線と直線で囲まれる面積の定符号判定', horizon:'多変数解析・ルベーグ積分における客観的測度と座標独立性' },
+  { id:'S-008', sub:'数学', island:'calculus', lvl:2, cue:'放物線と接線で囲まれた面積を展開・通分して計算ミスしやすい', trigger:'接線との差は必ず完全平方式 (x-α)²≧0 → 塊積分 ∫(x-α)²dx＝(x-α)³/3 で一撃', essence:'2次関数と接線の差は接点で重解をもつため必ず完全平方式になり、上下関係の客観証明と展開ゼロの塊積分を同時に達成できる', src:'放物線と接線で囲まれる面積の完全平方・塊積分', horizon:'テイラー展開の剰余項・接触度（接線の高次近似構造）' },
+  { id:'S-009', sub:'数学', island:'calculus', lvl:2, cue:'定義域の区間が動く最大・最小問題で場合分けのパターン暗記が崩れる', trigger:'スライド窓モデル（谷底は頂点基準3分割、最大値は中央値での端点綱引き3分割）', essence:'放物線上の相対運動として見れば、最小値は頂点の窓内判定、最大値は軸と区間中央の左右対称性だけで全分岐が必然的に決まる', src:'定義域が移動する2次・区分3次関数の最大最小', horizon:'最適化理論・機械学習の損失関数最小化（境界条件付き最適化）' },
+  { id:'S-010', sub:'数学', island:'calculus', lvl:2, cue:'重解をもつ3次関数とx軸の面積を愚直に展開して計算が膨らむ', trigger:'重解の塊積分（(x-α)²(x-β)型）から1/12公式を自力導出して着地', essence:'(x-β)を{(x-α)+(α-β)}と分解すれば、展開・通分を排して1/12公式の必然構造へ最短で帰着できる', src:'重解をもつ3次関数とx軸の囲む面積求積', horizon:'ベータ関数 B(m,n) による多項式積分の一般化' },
+  { id:'S-017', sub:'数学', island:'calculus', lvl:1, cue:'平面図形の定理が多すぎて暗記が追いつかず初見図形で止まる', trigger:'3大基礎エンジン（①平行線と相似比・加比の理、②等距離軌跡と面積比、③円周角の不変量）から連鎖導出', essence:'高校平面図形の15定理は独立した暗記事項ではなく、中学幾何の3エンジンと比の保存（加比の理）からすべて連鎖生成される', src:'平面図形の基本定理群（平行線・面積比・円周角）の連鎖導出', horizon:'射影幾何学・重心座標（メネラウス・チェバの双対構造）' },
+  { id:'S-027', sub:'物理', island:'calculus', lvl:2, cue:'円運動の高さや向心力の符号を図の見た目で場当たり的に変えて破綻する', trigger:'変位 Δy＝後−前 の絶対値スカラー化と向心方向への統一ベクトル正射影で機械的に破綻ゼロにする', essence:'座標定義とベクトル正射影を一貫させれば、象限が変わっても符号ルールを覚え直す必要がなく臨界条件（垂直抗力N=0）まで無矛盾に導ける', src:'鉛直面内円運動の向心方向正射影と臨界条件', horizon:'解析力学の極座標運動方程式・拘束力のラグランジュ未定乗数法' },
+  { id:'S-028', sub:'物理', island:'calculus', lvl:3, cue:'負の端点から始まる単振動の符号や「速さ最大」の条件で正負に混乱する', trigger:'初期位相 π を含めて x(t) を微分し、速度（符号付き成分 v）と速さ（絶対値 |v|）を厳格に峻別する', essence:'等速円運動の正射影として位相を厳密に置き、ベクトル成分（速度）とスカラー（速さ）を分けることで、単振動の等時性と最大速さ条件が明快になる', src:'初期位相を含む単振動の速度成分と速さの峻別', horizon:'微分方程式（調和振動子）・複素指数表現とフーリエ解析' },
+  { id:'S-033', sub:'物理', island:'calculus', lvl:1, cue:'運動エネルギーに「なぜ 1/2 がつき、なぜ v² か」が暗記に留まる', trigger:'仕事の単位分解 [N・m]＝[kg・(m/s)²] と、F-x 長方形×v-t 三角形の二層グラフで無飛躍導出する', essence:'次元解析が質量×速さの2乗の構造を予告し、等加速度運動の v-t 三角形面積が 1/2 の幾何学的由来を一切の飛躍なく説明する', src:'仕事の次元分解とグラフ面積による運動エネルギー導出', horizon:'力学のエネルギー積分（∫Fdx＝∫mvdv）・変分原理とハミルトニアン' },
+  { id:'S-034', sub:'物理', island:'calculus', lvl:3, cue:'定圧モル比熱と定積モル比熱の関係式 Cp＝Cv+R が記号変形だけの暗記になる', trigger:'気体定数 R は「1mol・1K あたりの定圧膨張仕事分の比熱」と捉え、力学の W＝ΔK+ΔU と同型で読む', essence:'理想気体の内部エネルギーは温度のみの関数ゆえ ΔU＝Cv は共通で、定圧変化では外へ押し広げる膨張仕事 PΔV＝R 分だけ余分に熱が必要になる', src:'定圧・定積モル比熱の関係（マイヤーの関係式）と膨張仕事', horizon:'熱力学第一法則・エンタルピー H＝U+PV の物理的意味' },
+
+  // ④ 離散・剰余・構造分解の諸島 (11)
+  { id:'S-003', sub:'数学', island:'discrete', lvl:2, cue:'未知数が式より1つ多い正の整数問題で、1次で現れる文字がある', trigger:'文字で割らずにくくり、「積＝定数」を保って場合分け回避＋約数ロック', essence:'文字で割ると0除算や分数処理・場合分けが発生するが、因数分解で「積＝定数」に閉じ込めれば整数条件の有限個約数へ一撃で絞れる', src:'1次文字を含む正の整数の不定方程式', horizon:'初等整数論のディオファントス方程式・環論の単元と約数分解' },
+  { id:'S-011', sub:'数学', island:'discrete', lvl:2, cue:'展開された多項式やマイナス混じりの式で符号ミス・構造見落としが起きる', trigger:'交項符号の波（偶数乗＋・奇数乗−）を意識し、係数列から元の (a-b)ⁿ を逆算する眼', essence:'順算の展開だけでなく、パスカル三角形の係数列と符号の交互パターンから二項構造を逆算検知できると因数分解・極限が一気に開ける', src:'二項定理における展開係数列と符号交互パターンの逆算', horizon:'組合せ論・母関数・二項分布（確率論と統計力学の基盤）' },
+  { id:'S-012', sub:'数学', island:'discrete', lvl:3, cue:'無理数解を3次以上の高次式へ直接代入して計算地獄に陥る', trigger:'剰余の定理・次数下げ（方程式 f(α)=0 で割り算し1次式以下へ落としてから代入）', essence:'解が満たす2次方程式を0の塊として割り算で削ぎ落とせば、高次式の値が余りの1次式だけで求まり計算誤差が激減する', src:'無理数解の高次多項式への代入と次数下げ', horizon:'抽象代数の剰余環 K[x]/(f(x))・体拡大の標準表現' },
+  { id:'S-015', sub:'数学', island:'discrete', lvl:1, cue:'条件付き確率 P_A(B)＝P(A∩B)/P(A) で何を何で割っているか見失う', trigger:'ベン図・面積図で「起きた世界 A」へズームインし、分母（全宇宙）を縮小する', essence:'条件Aが確定した瞬間にAの外側は消滅し、標本空間がAへ局所収縮する構造を面積比・具体人数で見ると公式の意味が直観と一致する', src:'条件付き確率・原因の確率における標本空間の縮小', horizon:'ベイズ統計学・情報理論の条件付きエントロピー' },
+  { id:'S-039', sub:'化学', island:'discrete', lvl:3, cue:'化学反応式や酸塩基・酸化還元がバラバラの丸暗記パズルに見える', trigger:'「2つの電子のドラマ（非共有電子対の配位・中和 vs 電子移動の酸化還元）」と観客イオン捨象で一元化する', essence:'ブレンステッド酸塩基（H⁺移動）とルイス酸塩基（電子対移動）は同じ現象の鏡像であり、主役の電子移動に焦点を絞って観客イオンを外すと全反応が一本に繋がる', src:'酸塩基中和・酸化還元反応の電子移動モデルと観客イオン捨象', horizon:'大学有機電子論（巻き矢印機構）・錯体化学と電気化学' },
+  { id:'S-042', sub:'化学', island:'discrete', lvl:2, cue:'有機化学の付加反応・重合反応が結果のカタログ暗記に陥る', trigger:'π電子2個の割り方（均等＝ラジカル／不均等＝カチオン・アニオン）とカルボカチオン安定性（3級＞2級＞1級）で原理統一する', essence:'律速段階の中間体安定性（超共役・誘起効果）とπ電子の開裂様式を軸に置けば、マルコフニコフ則も付加重合の開始剤相性も1本の原理から自動決定される', src:'アルケンの付加反応・付加重合におけるπ電子開裂と中間体安定性', horizon:'反応有機化学のフロンティア軌道理論（HOMO/LUMO）・高分子化学' },
+  { id:'S-043', sub:'化学', island:'discrete', lvl:2, cue:'炭素数が多い構造異性体の書き出しで、漏れや重複（裏返した同一物）が発生する', trigger:'不飽和度分類 → 主鎖を1個ずつ短くする炭素骨格の系統樹 → 対称軸（鏡の面）チェックの3段階アルゴリズムで完全列挙する', essence:'不飽和度で環・二重結合数を確定し、主鎖長降順の系統樹と対称軸による等価位置判定を組み合わせれば、感覚に頼らず漏れ重複ゼロで列挙できる', src:'炭化水素の構造異性体における不飽和度・系統樹・対称軸列挙', horizon:'離散数学のグラフ理論（木の同型類数え上げ）・ポリヤの数え上げ定理' },
+  { id:'S-046', sub:'化学', island:'discrete', lvl:1, cue:'アルカン・アルケン・アルキン・シクロアルカン・ベンゼンの立体構造・結合角・極性・溶解性がバラバラの暗記になる', trigger:'不飽和度 I＝(2C＋2−H)/2 で骨格候補を絞り、単(sp³・正四面体)／二重(sp²・平面)／三重(sp・直線)の3立体＋無極性（水難溶）で一括整理する', essence:'不飽和度1は「π結合1本または環1個」に厳密対応し、炭素の混成軌道が結合角（109.5°/120°/180°）と平面・直線性を自動決定する。さらに炭化水素は原則無極性で水に溶けにくい', src:'炭化水素全般の不飽和度・混成軌道・立体構造・極性の統合整理', horizon:'量子化学の混成軌道論（sp³/sp²/sp）・分子対称性と双極子モーメント（群論）' },
+  { id:'S-047', sub:'化学', island:'discrete', lvl:2, cue:'未知の炭化水素がアルカン・アルケン・アルキン・ベンゼンのどれか（あるいは二重結合と環の区別）を反応から判定するときに迷う', trigger:'①臭素水脱色（π結合の有無）→②付加mol数（1mol＝アルケン／2mol＝アルキン）→③ベンゼンの不応性（芳香族安定化）→④すすの量（炭素含有率）の4段フィルタで仕留める', essence:'切れやすい局在π結合は臭素や水素を付加して即座に脱色するが、アルカン・シクロアルカンはσ結合のみで不応、ベンゼンはπ電子の非局在化により付加せず置換を選ぶ', src:'未知炭化水素の臭素水脱色・付加量・芳香族性・燃焼による4段判定', horizon:'芳香族性（ヒュッケル則 4n＋2）・熱力学的な共鳴安定化エネルギーと反応選択性' },
+  { id:'S-048', sub:'化学', island:'discrete', lvl:2, cue:'アセチレンの水和で「アルコール」や「酸性（カルボン酸）」と誤答したり、鎖式からベンゼンへの繋がりが唐突な暗記に見える', trigger:'エノール型 [C＝C−OH] を見たら即座にケト型（アルデヒド・ケトン／中性）へ倒し、三重結合3本は「π結合1本ずつの隣への架橋」でベンゼンへ閉じる', essence:'C＝C結合に直結したOH（エノール）はC＝O結合の結合エネルギー優位により瞬時にケト-エノール互変異性を起こして中性カルボニルへ安定化する', src:'アルキンの水和（ケト-エノール互変異性）と環化三量化', horizon:'反応有機化学の互変異性（生化学の塩基対・解糖系にも直結）・ペリ環状反応と芳香族合成' },
+  { id:'S-052', sub:'数学', island:'discrete', lvl:3, cue:'等比数列と等差数列の共通項で、同じ文字 n で等置したり対数（log）をとってしまい行き詰まる', trigger:'添字を2文字（l, m）で分離し、対数へ逃げず「公差 d で割った余り（mod d）の周期性」で仕留める', essence:'共通項は番号が一致しないため2文字分離が必須。対数は離散的な余りの構造を壊すが、法 d の剰余（例：3²＝9≡1 (mod 8)）で見れば累乗の余りは有限周期で循環し全解が一撃で確定する', src:'等比数列と等差数列の共通項における2文字分離と剰余周期', horizon:'初等整数論の合同式・オイラーの定理・フェルマーの小定理（剰余類環と巡回群の位数）' },
+  { id:'S-053', sub:'化学', island:'discrete', lvl:2, cue:'アルケンの酸化開裂（O3・酸性KMnO4）で具体的な分子の構造式を展開すると、どの炭素に＝Oや−OHが付くか混乱し価標が崩れる', trigger:'「観客のRは無傷（σ結合）」と切り分け、切れたC＝Cの炭素だけに ①＝Oを付ける → ②酸性KMnO4なら残った−Hだけ−OHへ変える（価標C4・O2・H1で検算）', essence:'外側のアルキル基Rは強固な無極性σ結合のみで酸化剤の取っかかりがなく無傷のまま残る一方、むき出しのπ結合だけが環状マンガン酸エステル経由で開裂してC＝Oになる。さらに＝Oの強い電子吸引性で隣接するC−Hだけが活性化されて−COOHへ進む（ケトンは隣接Hがなくここで止まる）', src:'アルケンの酸性過マンガン酸カリウム・オゾン酸化開裂と価標検算', horizon:'大学有機化学の反応機構（環状マンガン酸エステル中間体・カルボニル基の誘起効果と水和）・選択的酸化反応（官能基の反応性序列）' },
+
+  // ⑤ 次元・極限・検算の灯台群 (9)
+  { id:'S-013', sub:'数学', island:'verify', lvl:2, cue:'ベクトルの和・差の大きさ（絶対値）をそのまま外せず手が止まる', trigger:'2乗は内積によるスカラー変換器（|v|²＝v・v で既知3スカラーへ翻訳＋非負単調性）', essence:'向きを持つベクトルはそのまま足し引きできないが、2乗して内積の分配法則を通すと既知スカラーだけの実数計算へ変換され、完全平方式が非負性を保証する', src:'ベクトル和・差の大きさの最小化（内積スカラー変換）', horizon:'ヒルベルト空間の内積誘導ノルム・コーシー＝シュワルツの不等式' },
+  { id:'S-019', sub:'数学', island:'verify', lvl:2, cue:'3辺ベクトルから余弦定理とルート展開で三角形の面積を求めると計算ミスが増える', trigger:'1本反転で始点統一 → S＝(1/2)√(|a|²|b|²-(a・b)²) へ2乗値のまま直行（sinθ>0 明記）', essence:'しりとり状ベクトルも1本反転で始点が揃い、2乗値のまま直接代入することでルート展開の煩雑さとミスを根絶できる', src:'始点統一による平面・空間三角形のベクトル面積公式', horizon:'外積の大きさ |a×b|・グラム行列式（高次元体積の計量表現）' },
+  { id:'S-023', sub:'数学', island:'verify', lvl:1, cue:'同時抽出（非復元）をうっかり独立反復試行と混同して計算が狂う', trigger:'まず全事象の確率の和＝1になるか検算ゲートを通し、対称場合分け＋期待値の線形性で検算する', essence:'確率分布の総和＝1という保存則を検算ゲートに置けばモデル混線を即座に検知でき、期待値の線形性は従属事象でも成立する最強の検算器になる', src:'非復元抽出の確率分布検算と期待値の線形性', horizon:'確率論の超幾何分布・確率測度の正規化条件と期待値の線形性' },
+  { id:'S-026', sub:'数学', island:'verify', lvl:2, cue:'tan θ を含む式変形で定義域の落とし穴を見落とす／通過領域の重複が複雑になる', trigger:'tan θ＝sin θ/cos θ の分母≠0（90°ゼロ除算ガード）を必ず確認し、面積は包除原理と重複ゼロ分割で一致検算', essence:'傾き tan θ は cos θ＝0 で無限の崖（未定義）になるため事前ガードが必須であり、図形面積は2通りの切り方で検算すると重複漏れがゼロになる', src:'tan θ の定義域ガードと通過領域面積の重複検算', horizon:'複素解析の極（特異点）・組合せ論の包除原理' },
+  { id:'S-032', sub:'物理', island:'verify', lvl:2, cue:'気体分子運動論の公式や RMS 速度のルート計算がブラックボックス化する', trigger:'1分子衝突の力積÷往復時間で t を消去し、RMS は2乗のまま進めて最後に正より平方根で次元回復（mN_A＝M 直結）', essence:'ミクロな弾性衝突から観測時間 t を消去してマクロな圧力へ橋渡しし、2乗平均のまま比較して最後に平方根をとることで次元 [m/s] を回復する', src:'気体分子運動論の力積モデルと2乗平均速度の次元回復', horizon:'統計力学のマクスウェル＝ボルツマン分布・エネルギー等分配則' },
+  { id:'S-035', sub:'物理', island:'verify', lvl:2, cue:'位置エネルギーの正負やエネルギー保存式で項の抜け・符号ミス・√計算ミスが起きる', trigger:'「文字は正のスカラー・向きは矢印と座標軸」で統一し、3種エネルギー全書き→0代入＋平方数分解・h∝x²検算', essence:'基準点と座標軸を明示し3種エネルギー（重力・運動・弾性）を毎回フル記述して0を代入すれば抜け漏れが消え、掛け切らず平方数分解すると√計算も軽くなる', src:'振り子・ばね・曲面における力学的エネルギー保存の記述と検算', horizon:'保存力場のポテンシャル統一・解析力学のラグランジアン L＝T-V' },
+  { id:'S-036', sub:'物理', island:'verify', lvl:3, cue:'摩擦力を含むエネルギー収支や動き出す瞬間で、いきなり公式を暗記結合して破綻する', trigger:'「x＝x₀の瞬間」の静止画で4本因果分離（鉛直/水平つりあい・最大静止摩擦・フック）＋非保存力の負の仕事 E₁-E₀＝-f\'X＋μ\'＝0極限検算', essence:'力の因果を1枚の静止画で4本に分離して立式し、エネルギー変化＝非保存力の仕事で結んだ後、摩擦ゼロ極限（μ\'=0）を代入すると式の正しさを自律検証できる', src:'摩擦を含むばね系の力の因果分離・エネルギー収支・極限検算', horizon:'散逸系の力学・極限チェック（境界条件検証）という物理モデリング作法' },
+  { id:'S-038', sub:'化学', island:'verify', lvl:1, cue:'モル計算や濃度換算で「掛けるのか割るのか」迷ったり桁ズレ・物質の取り違えが起きる', trigger:'単位約分法（因子ラベル法）＋「前・量・後」区分・mol主語添字・溶液1L基準固定で公式暗記ゼロにする', essence:'単位を分数で連結して斜線約分すると乗除の誤りが消え、反応式を跨ぐ際は物質の主語添字と溶液1L基準を固定することで構造的ミスを根絶できる', src:'電解・化学量論・溶液濃度換算における単位約分法（因子ラベル法）', horizon:'物理化学の次元解析・化学工学の物質収支（マスバランス）' },
+  { id:'S-044', sub:'横断', island:'verify', lvl:3, cue:'途中計算の丸め誤差で答えがズレる／答案の単位に角括弧 [ ] を付けるか迷う', trigger:'途中は予備桁保持（ガードディジット原則）し最終答えで最小有効数字へ丸め、単位の [ ] はSI/JIS準拠で付けない', essence:'途中丸めによる累積誤差を予備桁で防ぎ、物理量＝数値×単位という国際規格（SI/JIS Z 8000）と板書慣習の違いを区別すると減点と混乱がなくなる', src:'物理・化学計算の有効数字（ガードディジット）とSI単位表記', horizon:'数値解析の丸め誤差管理・計量学（国際単位系 SI）' }
+];
+
+// Curated routes: solid = isomorphic/dual within/near cluster, dashed = cross-unit / cross-subject jump
+const ROUTES = [
+  // ① 不変量・基底・次元
+  { a:'S-001', b:'S-014', type:'solid', label:'基底変換・座標不変' },
+  { a:'S-014', b:'S-020', type:'solid', label:'一次独立と基底' },
+  { a:'S-020', b:'S-021', type:'solid', label:'独立拘束とランク' },
+  { a:'S-021', b:'S-025', type:'solid', label:'自由度と次元' },
+  { a:'S-025', b:'S-045', type:'solid', label:'基底・Spanの一般化' },
+  { a:'S-001', b:'S-030', type:'dashed', label:'数×物：不変量で一撃圧縮' },
+  { a:'S-030', b:'S-040', type:'dashed', label:'物×化：保存則の同型' },
+  { a:'S-029', b:'S-037', type:'dashed', label:'保存場と変分原理' },
+  { a:'S-037', b:'S-039', type:'dashed', label:'物×化：単一原理への統合' },
+  { a:'S-029', b:'S-035', type:'dashed', label:'ポテンシャル統一' },
+
+  // ② 対称性・双対
+  { a:'S-022', b:'S-049', type:'solid', label:'相加・相乗と等差・等比中項' },
+  { a:'S-049', b:'S-050', type:'solid', label:'3数対称圧縮と相異なる' },
+  { a:'S-049', b:'S-051', type:'solid', label:'対称式・和と積' },
+  { a:'S-005', b:'S-051', type:'solid', label:'解と係数の関係' },
+  { a:'S-016', b:'S-024', type:'solid', label:'幾何の対称性×内積' },
+  { a:'S-016', b:'S-018', type:'solid', label:'円周角と外心の幾何' },
+  { a:'S-006', b:'S-024', type:'solid', label:'対称性で探索を半減' },
+  { a:'S-024', b:'S-041', type:'dashed', label:'数×化：立体対称性（群論）' },
+  { a:'S-041', b:'S-043', type:'dashed', label:'対称軸と異性体列挙' },
+  { a:'S-006', b:'S-009', type:'dashed', label:'動く境界と対称分割' },
+
+  // ③ 差分・変化・積分
+  { a:'S-008', b:'S-010', type:'solid', label:'重解の塊積分' },
+  { a:'S-007', b:'S-008', type:'solid', label:'定符号と面積求積' },
+  { a:'S-004', b:'S-009', type:'solid', label:'極値と区間最大最小' },
+  { a:'S-002', b:'S-028', type:'dashed', label:'数×物：差分と微分作用素' },
+  { a:'S-028', b:'S-033', type:'dashed', label:'微分とエネルギー積分' },
+  { a:'S-033', b:'S-034', type:'solid', label:'仕事と熱力学第一法則' },
+  { a:'S-027', b:'S-028', type:'solid', label:'円運動と単振動の正射影' },
+  { a:'S-017', b:'S-018', type:'dashed', label:'平面図形の基礎エンジン' },
+
+  // ④ 離散・剰余・構造分解
+  { a:'S-003', b:'S-012', type:'solid', label:'因数分解と剰余・次数下げ' },
+  { a:'S-012', b:'S-052', type:'solid', label:'剰余環と合同式（mod）' },
+  { a:'S-003', b:'S-052', type:'solid', label:'離散構造の整数論' },
+  { a:'S-011', b:'S-015', type:'solid', label:'二項構造と標本空間' },
+  { a:'S-039', b:'S-042', type:'solid', label:'電子移動とπ電子開裂' },
+  { a:'S-043', b:'S-046', type:'solid', label:'不飽和度と炭素骨格' },
+  { a:'S-046', b:'S-047', type:'solid', label:'混成軌道と反応フィルタ' },
+  { a:'S-047', b:'S-048', type:'solid', label:'π結合とベンゼン環化' },
+  { a:'S-002', b:'S-052', type:'dashed', label:'等差×等比の2つの突破口' },
+  { a:'S-042', b:'S-053', type:'solid', label:'π結合の反応機構と開裂' },
+  { a:'S-039', b:'S-053', type:'solid', label:'観客の切り分けと酸化還元' },
+  { a:'S-041', b:'S-053', type:'dashed', label:'価標（C4・O2・H1）検算の共有' },
+
+  // ⑤ 次元・極限・検算
+  { a:'S-013', b:'S-019', type:'solid', label:'2乗のままスカラー処理' },
+  { a:'S-013', b:'S-032', type:'dashed', label:'数×物：2乗のまま進める' },
+  { a:'S-032', b:'S-035', type:'solid', label:'平方数分解とルート回避' },
+  { a:'S-035', b:'S-036', type:'solid', label:'エネルギー収支と極限検算' },
+  { a:'S-023', b:'S-026', type:'solid', label:'保存則と境界ガード検算' },
+  { a:'S-033', b:'S-038', type:'dashed', label:'物×化：次元解析と単位約分' },
+  { a:'S-038', b:'S-044', type:'solid', label:'SI単位と有効数字管理' },
+  { a:'S-014', b:'S-036', type:'dashed', label:'数×物：変数・因果の独立分離' }
+];
+
+const SUBJECT_COLOR = {
+  '数学': { main: '#1E3A8A', soft: '#E8EEF9' },
+  '物理': { main: '#B45309', soft: '#FEF3C7' },
+  '化学': { main: '#047857', soft: '#D1FAE5' },
+  '横断': { main: '#8B5E1A', soft: '#FBF1DA' }
+};
+
+const LEVEL_NAMES = {
+  1: 'L1 定義の再点灯（海岸線）',
+  2: 'L2 運用の型・引き算（中腹）',
+  3: 'L3 単元・分野越境（稜線）'
+};
+
+// Compute deterministic, non-overlapping coordinates per island & elevation ring
+function computePositions() {
+  const islandMap = Object.fromEntries(ISLANDS.map(i => [i.id, i]));
+  const byIslandLevel = {};
+  TOOLS.forEach(t => {
+    const key = `${t.island}_${t.lvl}`;
+    if (!byIslandLevel[key]) byIslandLevel[key] = [];
+    byIslandLevel[key].push(t);
+  });
+
+  // Ring radii ratios by level: L3 inner peak, L2 mid slope, L1 outer coast
+  const ringRatio = { 3: 0.30, 2: 0.62, 1: 0.87 };
+  const angleOffset = { 3: -Math.PI / 2 + 0.25, 2: -Math.PI / 2 - 0.18, 1: -Math.PI / 2 + 0.42 };
+
+  Object.entries(byIslandLevel).forEach(([key, list]) => {
+    const [islandId, lvlStr] = key.split('_');
+    const lvl = Number(lvlStr);
+    const isl = islandMap[islandId];
+    const n = list.length;
+    const rFactor = ringRatio[lvl];
+    list.forEach((tool, idx) => {
+      if (n === 1 && lvl === 3) {
+        tool.x = isl.cx;
+        tool.y = isl.cy + 6;
+      } else {
+        const angle = angleOffset[lvl] + (2 * Math.PI * idx) / n;
+        const rx = isl.rx * rFactor;
+        const ry = isl.ry * rFactor * 0.86;
+        tool.x = Math.round(isl.cx + Math.cos(angle) * rx);
+        tool.y = Math.round(isl.cy + 10 + Math.sin(angle) * ry);
+      }
+    });
+  });
+}
+
+computePositions();
+const TOOL_MAP = Object.fromEntries(TOOLS.map(t => [t.id, t]));
+
+// App State
+const state = {
+  selectedId: 'S-051',
+  subject: 'ALL',
+  island: 'ALL',
+  level: 'ALL',
+  search: '',
+  showAllRoutes: false,
+  revealStep: 2, // 1: cue only, 2: +trigger, 3: +essence/source, 4: +horizon
+  autoHideOnSelect: true
+};
+
+function matchesFilter(tool) {
+  if (state.subject !== 'ALL' && tool.sub !== state.subject) return false;
+  if (state.island !== 'ALL' && tool.island !== state.island) return false;
+  if (state.level !== 'ALL' && tool.lvl !== Number(state.level)) return false;
+  if (state.search.trim()) {
+    const q = state.search.trim().toLowerCase();
+    const hay = `${tool.id} ${tool.sub} ${tool.cue} ${tool.trigger} ${tool.essence} ${tool.horizon} ${tool.src}`.toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function getConnectedRoutes(toolId) {
+  return ROUTES.filter(r => r.a === toolId || r.b === toolId).map(r => ({
+    otherId: r.a === toolId ? r.b : r.a,
+    type: r.type,
+    label: r.label
+  }));
+}
+
+function renderStats() {
+  const visible = TOOLS.filter(matchesFilter);
+  const el = document.getElementById('statsPill');
+  el.innerHTML = `
+    <span class="pill">表示中 <strong>${visible.length}</strong> / ${TOOLS.length}道具</span>
+    <span class="pill">5思考諸島・3標高層</span>
+    <span class="pill">航路 <strong>${ROUTES.length}</strong> 本</span>
+  `;
+}
+
+function renderIslandTabs() {
+  const wrap = document.getElementById('islandTabs');
+  const btns = [
+    `<button class="btn-chip ${state.island === 'ALL' ? 'active' : ''}" data-island="ALL">全諸島</button>`,
+    ...ISLANDS.map(isl => {
+      const short = isl.name.replace('の諸島', '').replace('の灯台群', '');
+      return `<button class="btn-chip ${state.island === isl.id ? 'active' : ''}" data-island="${isl.id}">${short}</button>`;
+    })
+  ];
+  wrap.innerHTML = btns.join('');
+}
+
+function renderChart() {
+  const svg = document.getElementById('chartSvg');
+  const visibleIds = new Set(TOOLS.filter(matchesFilter).map(t => t.id));
+  const connected = getConnectedRoutes(state.selectedId);
+  const connectedIds = new Set(connected.map(c => c.otherId));
+
+  let html = '';
+
+  // Subtle nautical graticule grid
+  html += `<g opacity="0.35" stroke="#CFC3AE" stroke-width="0.7" stroke-dasharray="3 6">`;
+  for (let x = 140; x < 1160; x += 220) {
+    html += `<line x1="${x}" y1="0" x2="${x}" y2="720" />`;
+  }
+  for (let y = 120; y < 720; y += 180) {
+    html += `<line x1="0" y1="${y}" x2="1160" y2="${y}" />`;
+  }
+  html += `</g>`;
+
+  // Compass rose watermark
+  html += `
+    <g transform="translate(580, 74)" opacity="0.45">
+      <circle cx="0" cy="0" r="22" fill="none" stroke="#9C8D73" stroke-width="1"/>
+      <polygon points="0,-20 4,-4 0,-8 -4,-4" fill="#274472"/>
+      <polygon points="0,20 4,4 0,8 -4,4" fill="#9C8D73"/>
+      <polygon points="-20,0 -4,-4 -8,0 -4,4" fill="#9C8D73"/>
+      <polygon points="20,0 4,-4 8,0 4,4" fill="#9C8D73"/>
+      <text x="0" y="-25" text-anchor="middle" font-size="9" font-weight="700" fill="#6A5D47">N｜先の景色</text>
+    </g>
+  `;
+
+  // 5 Islands with 3 topographical contour rings
+  ISLANDS.forEach(isl => {
+    const dimIsland = state.island !== 'ALL' && state.island !== isl.id;
+    const op = dimIsland ? 0.28 : 1;
+    html += `<g opacity="${op}" class="island-group" data-island-click="${isl.id}" style="cursor:pointer;">`;
+    // Outer L1 contour
+    html += `<ellipse cx="${isl.cx}" cy="${isl.cy + 10}" rx="${isl.rx + 12}" ry="${isl.ry + 6}" fill="${isl.fill}" stroke="#C9BCA5" stroke-width="1.3" />`;
+    // Mid L2 contour
+    html += `<ellipse cx="${isl.cx}" cy="${isl.cy + 10}" rx="${Math.round(isl.rx * 0.72)}" ry="${Math.round(isl.ry * 0.72)}" fill="#F6F1E6" fill-opacity="0.55" stroke="#D3C7B2" stroke-width="1" stroke-dasharray="4 3" />`;
+    // Peak L3 contour
+    html += `<ellipse cx="${isl.cx}" cy="${isl.cy + 10}" rx="${Math.round(isl.rx * 0.40)}" ry="${Math.round(isl.ry * 0.40)}" fill="#FFFDF8" fill-opacity="0.72" stroke="#D8C5A0" stroke-width="1" />`;
+    // Island Title above coast
+    html += `<text x="${isl.cx}" y="${isl.cy - isl.ry + 6}" text-anchor="middle" font-size="13.5" class="island-title-svg">${isl.name}</text>`;
+    html += `<text x="${isl.cx}" y="${isl.cy - isl.ry + 21}" text-anchor="middle" class="island-sub-svg">${isl.sub}</text>`;
+    html += `</g>`;
+  });
+
+  // Routes layer
+  html += `<g id="routesLayer">`;
+  ROUTES.forEach(r => {
+    const tA = TOOL_MAP[r.a];
+    const tB = TOOL_MAP[r.b];
+    if (!tA || !tB) return;
+    const isActive = (r.a === state.selectedId || r.b === state.selectedId);
+    if (!isActive && !state.showAllRoutes) return;
+
+    const bothVisible = visibleIds.has(r.a) && visibleIds.has(r.b);
+    const stroke = r.type === 'solid' ? '#1E3A8A' : '#B45309';
+    const dash = r.type === 'dashed' ? '6 4' : 'none';
+    const width = isActive ? 2.4 : 1.0;
+    const opacity = isActive ? (bothVisible ? 0.9 : 0.45) : (bothVisible ? 0.22 : 0.06);
+
+    // Slight curve for visual elegance
+    const mx = (tA.x + tB.x) / 2;
+    const my = (tA.y + tB.y) / 2;
+    const dx = tB.x - tA.x;
+    const dy = tB.y - tA.y;
+    const cx = mx - dy * 0.12;
+    const cy = my + dx * 0.12;
+
+    html += `<path d="M ${tA.x} ${tA.y} Q ${cx} ${cy} ${tB.x} ${tB.y}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-dasharray="${dash}" opacity="${opacity}" stroke-linecap="round" />`;
+  });
+  html += `</g>`;
+
+  // Nodes layer
+  html += `<g id="nodesLayer">`;
+  TOOLS.forEach(t => {
+    const isVis = visibleIds.has(t.id);
+    const isSel = t.id === state.selectedId;
+    const isConn = connectedIds.has(t.id);
+    const col = SUBJECT_COLOR[t.sub].main;
+    const radius = isSel ? 12.5 : (isConn ? 9.5 : (t.lvl === 3 ? 8.5 : 7.5));
+    const opacity = isSel ? 1 : (isVis ? (isConn ? 1 : 0.88) : 0.16);
+
+    html += `<g class="node-g" data-id="${t.id}" opacity="${opacity}">`;
+    if (isSel) {
+      html += `<circle cx="${t.x}" cy="${t.y}" r="19" fill="${col}" opacity="0.18" />`;
+      html += `<circle cx="${t.x}" cy="${t.y}" r="15" fill="none" stroke="${col}" stroke-width="1.6" stroke-dasharray="3 2" />`;
+    } else if (isConn) {
+      html += `<circle cx="${t.x}" cy="${t.y}" r="14" fill="${col}" opacity="0.14" />`;
+    } else {
+      html += `<circle class="node-halo" cx="${t.x}" cy="${t.y}" r="13" fill="${col}" opacity="0" />`;
+    }
+
+    html += `<circle class="node-circle" cx="${t.x}" cy="${t.y}" r="${radius}" fill="${col}" stroke="#FFFFFF" stroke-width="${isSel ? 2.4 : 1.6}" />`;
+
+    // Short numeric ID inside or right below
+    const numOnly = t.id.replace('S-', '');
+    if (isSel) {
+      html += `<text x="${t.x}" y="${t.y + 3.5}" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800" class="node-label">${numOnly}</text>`;
+      html += `<rect x="${t.x - 24}" y="${t.y - 29}" width="48" height="16" rx="4" fill="#1C2636" />`;
+      html += `<text x="${t.x}" y="${t.y - 18}" text-anchor="middle" fill="#FFFFFF" font-size="9.5" class="node-label">${t.id}</text>`;
+    } else {
+      html += `<text x="${t.x}" y="${t.y + radius + 10.5}" text-anchor="middle" fill="${isConn ? '#1C2636' : '#4B5563'}" class="node-label">${t.id}</text>`;
+    }
+    html += `</g>`;
+  });
+  html += `</g>`;
+
+  svg.innerHTML = html;
+}
+
+function renderDetail() {
+  const panel = document.getElementById('detailPanel');
+  const t = TOOL_MAP[state.selectedId] || TOOLS[0];
+  const isl = ISLANDS.find(i => i.id === t.island);
+  const col = SUBJECT_COLOR[t.sub];
+  const connected = getConnectedRoutes(t.id);
+
+  let layersHtml = '';
+
+  // Layer 1: Always visible (Symptom / Friction)
+  layersHtml += `
+    <div class="layer-box layer-cue">
+      <div class="layer-label">
+        <span>① 構造・詰まりのサイン（入口）</span>
+      </div>
+      <p class="layer-text">${t.cue}</p>
+    </div>
+  `;
+
+  // Layer 2: Trigger (合言葉)
+  if (state.revealStep >= 2) {
+    layersHtml += `
+      <div class="layer-box layer-trigger">
+        <div class="layer-label">
+          <span>② 道具の名前（合言葉）</span>
+          <span>ここで紙に戻って考える</span>
+        </div>
+        <p class="layer-text trigger-text">${t.trigger}</p>
+      </div>
+    `;
+  } else {
+    layersHtml += `
+      <button type="button" class="btn-reveal" data-reveal="2">
+        <span>② 合言葉だけめくる（答えは伏せたまま）</span>
+        <span class="hint">クリックで開示 ▾</span>
+      </button>
+    `;
+  }
+
+  // Layer 3: Essence & Source
+  if (state.revealStep >= 3) {
+    layersHtml += `
+      <div class="layer-box layer-essence">
+        <div class="layer-label"><span>③ なぜ効くか（背景・本質）</span></div>
+        <p class="layer-text">${t.essence}</p>
+        <div class="source-meta">適用構造の例：${t.src}</div>
+      </div>
+    `;
+  } else if (state.revealStep >= 2) {
+    layersHtml += `
+      <button type="button" class="btn-reveal" data-reveal="3">
+        <span>③ なぜ効くか（背景・本質）を開く</span>
+        <span class="hint">突破後の納得 ▾</span>
+      </button>
+    `;
+  }
+
+  // Layer 4: Horizon (先の景色)
+  if (state.revealStep >= 4) {
+    layersHtml += `
+      <div class="layer-box layer-horizon">
+        <div class="layer-label"><span>④ 先の景色・分野横断（山頂の展望）</span></div>
+        <p class="layer-text">${t.horizon}</p>
+      </div>
+    `;
+  } else if (state.revealStep >= 3) {
+    layersHtml += `
+      <button type="button" class="btn-reveal" data-reveal="4">
+        <span>④ 先の景色（大学理数・他分野）を眺める</span>
+        <span class="hint">稜線の展望 ▾</span>
+      </button>
+    `;
+  }
+
+  // Connected route chips
+  let routesHtml = '';
+  if (connected.length > 0) {
+    routesHtml = `<div class="route-chips">` + connected.map(c => {
+      const other = TOOL_MAP[c.otherId];
+      const cls = c.type === 'dashed' ? 'route-chip jump' : 'route-chip';
+      const icon = c.type === 'dashed' ? '⇢' : '⇄';
+      const dotCls = other.sub === '数学' ? 'dot-math' : other.sub === '物理' ? 'dot-phys' : other.sub === '化学' ? 'dot-chem' : 'dot-cross';
+      return `<button type="button" class="${cls}" data-jump="${other.id}" title="${other.trigger}">
+        <span class="dot ${dotCls}"></span>
+        <strong>${other.id}</strong>
+        <span>${icon} ${c.label}</span>
+      </button>`;
+    }).join('') + `</div>`;
+  } else {
+    routesHtml = `<p class="empty-note">この道具は現在、諸島内の単独拠点として配置されています。</p>`;
+  }
+
+  panel.innerHTML = `
+    <div class="detail-head">
+      <div>
+        <div class="badge-row">
+          <span class="id-badge" style="background:${col.main};">${t.id}</span>
+          <span class="sub-badge" style="background:${col.soft};color:${col.main};">${t.sub}</span>
+          <span class="lvl-badge">${LEVEL_NAMES[t.lvl]}</span>
+        </div>
+        <p class="island-tag">${isl ? isl.name : ''}</p>
+      </div>
+    </div>
+
+    <div class="mode-bar">
+      <span>3段めくり（伏せカード）</span>
+      <div class="mode-actions">
+        <button type="button" class="btn-mini" id="btnHideCard">伏せる</button>
+        <button type="button" class="btn-mini" id="btnOpenAll">すべて開く</button>
+      </div>
+    </div>
+
+    ${layersHtml}
+
+    <div class="routes-box">
+      <p class="routes-title">この道具から伸びる航路（クリックで跳躍）</p>
+      ${routesHtml}
+    </div>
+  `;
+}
+
+function renderAll() {
+  renderStats();
+  renderIslandTabs();
+  renderChart();
+  renderDetail();
+}
+
+// Event Delegation & Listeners
+document.getElementById('subjectFilters').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-subject]');
+  if (!btn) return;
+  state.subject = btn.dataset.subject;
+  document.querySelectorAll('#subjectFilters button').forEach(b => {
+    b.className = 'btn-chip';
+    if (b.dataset.subject === state.subject) {
+      const cls = state.subject === '数学' ? 'active-math' : state.subject === '物理' ? 'active-phys' : state.subject === '化学' ? 'active-chem' : state.subject === '横断' ? 'active-cross' : 'active';
+      b.classList.add(cls);
+    }
+  });
+  renderAll();
+});
+
+document.getElementById('levelFilters').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-level]');
+  if (!btn) return;
+  state.level = btn.dataset.level;
+  document.querySelectorAll('#levelFilters button').forEach(b => {
+    b.classList.toggle('active', b.dataset.level === state.level);
+  });
+  renderAll();
+});
+
+document.getElementById('islandTabs').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-island]');
+  if (!btn) return;
+  state.island = btn.dataset.island;
+  renderAll();
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.search = e.target.value;
+  renderAll();
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  state.subject = 'ALL';
+  state.island = 'ALL';
+  state.level = 'ALL';
+  state.search = '';
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('#subjectFilters button').forEach(b => {
+    b.className = b.dataset.subject === 'ALL' ? 'btn-chip active' : 'btn-chip';
+  });
+  document.querySelectorAll('#levelFilters button').forEach(b => {
+    b.classList.toggle('active', b.dataset.level === 'ALL');
+  });
+  renderAll();
+});
+
+document.getElementById('showAllRoutesToggle').addEventListener('change', e => {
+  state.showAllRoutes = e.target.checked;
+  renderChart();
+});
+
+document.getElementById('chartSvg').addEventListener('click', e => {
+  const nodeG = e.target.closest('.node-g');
+  if (nodeG) {
+    state.selectedId = nodeG.dataset.id;
+    state.revealStep = state.autoHideOnSelect ? 2 : 4;
+    renderChart();
+    renderDetail();
+    return;
+  }
+  const islG = e.target.closest('[data-island-click]');
+  if (islG) {
+    const clicked = islG.dataset.islandClick;
+    state.island = (state.island === clicked) ? 'ALL' : clicked;
+    renderAll();
+  }
+});
+
+document.getElementById('detailPanel').addEventListener('click', e => {
+  const revealBtn = e.target.closest('button[data-reveal]');
+  if (revealBtn) {
+    state.revealStep = Number(revealBtn.dataset.reveal);
+    renderDetail();
+    return;
+  }
+  const jumpBtn = e.target.closest('button[data-jump]');
+  if (jumpBtn) {
+    state.selectedId = jumpBtn.dataset.jump;
+    state.revealStep = 2;
+    renderChart();
+    renderDetail();
+    return;
+  }
+  if (e.target.id === 'btnHideCard') {
+    state.revealStep = 1;
+    state.autoHideOnSelect = true;
+    renderDetail();
+    return;
+  }
+  if (e.target.id === 'btnOpenAll') {
+    state.revealStep = 4;
+    state.autoHideOnSelect = false;
+    renderDetail();
+  }
+});
+
+// Initial render
+renderAll();
+</script>
+</body>
+</html>
