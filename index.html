@@ -417,7 +417,47 @@ ul.clean-list li::before {
     border-radius: 24px;
   }
 }
-</style>
+
+    .pillars-footer {
+      border-top: 1px solid var(--hair);
+      margin-top: 56px;
+      padding-top: 32px;
+      padding-bottom: 16px;
+      font-size: 0.92rem;
+      color: var(--ink2);
+    }
+    .pillars-footer h3 {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 14px 0;
+      letter-spacing: 0.02em;
+    }
+    .pillars-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px 0;
+    }
+    .pillars-list li {
+      margin-bottom: 8px;
+      line-height: 1.7;
+    }
+    .pillars-footer a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    .pillars-footer a:hover {
+      color: var(--accent-2-text);
+    }
+    .pillars-sub {
+      font-size: 0.86rem;
+      color: var(--ink3, #475569);
+      margin: 0;
+    }
+  </style>
 </head>
 <body>
 <main>
@@ -428,7 +468,7 @@ ul.clean-list li::before {
       <h1>人間の主権と静寂を守る、三位一体の知性生態系</h1>
       <p class="deck">
         個人の思索を担う<strong>Ark</strong>、法人実務を駆動する<strong>Bridge</strong>、次世代の自律学習を支える<strong>Astrolabe</strong>。
-        3つの独立したAI共創OSが、Google Workspace・GAS・Notion・Discordという汎用基盤の上で疎結合に呼吸する全体構造と、その根底に流れる設計思想を解き明かします（2026年11月時点の稼働設計に基づく公開版）。
+        3つの独立したAI共創OSが、Google Workspace・GAS・Notion・Discordという汎用基盤の上で疎結合に呼吸する全体構造と、その根底に流れる設計思想を解き明かします（2027年1月時点の稼働設計に基づく公開版）。
       </p>
     </div>
   </header>
@@ -471,9 +511,9 @@ ul.clean-list li::before {
       <span class="metric-sub">個人13＋法人10の制御・実行スレッド群</span>
     </div>
     <div class="metric-item">
-      <span class="metric-num">29 ch</span>
+      <span class="metric-num">30 ch</span>
       <span class="metric-label">3サーバーの知識結晶先</span>
-      <span class="metric-sub">事業8・探究10・学習11の専門チャンネル</span>
+      <span class="metric-sub">事業8・探究10・学習12の専門チャンネル</span>
     </div>
     <div class="metric-item">
       <span class="metric-num">80%</span>
@@ -524,7 +564,7 @@ ul.clean-list li::before {
           <text x="36" y="64" font-family="Shippori Mincho, serif" font-size="16" font-weight="600" fill="#103766">Ark（個人思考脳）</text>
           <text x="36" y="88" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#334155">制御1＋実行12コックピット</text>
           <text x="36" y="109" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">思索・探究・音読・会計・統治</text>
-          <text x="36" y="129" font-family="JetBrains Mono, monospace" font-size="12" fill="#103766">15 Scheduled Tasks</text>
+          <text x="36" y="129" font-family="JetBrains Mono, monospace" font-size="11" fill="#103766">23 Scheduled Tasks（＋単発枠）</text>
 
           <!-- Bridge -->
           <rect x="255" y="38" width="210" height="102" rx="10" fill="#FFFFFF" stroke="#1D4E89" stroke-width="2"/>
@@ -549,13 +589,13 @@ ul.clean-list li::before {
           <rect x="20" y="192" width="210" height="86" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
           <text x="36" y="217" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="600" fill="#111827">正本Doc &amp; 知識ストック</text>
           <text x="36" y="240" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#334155">Tier 1/2 憲法・設計マスター</text>
-          <text x="36" y="261" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">Keep 4ラベル ⇄ Stock相互参照</text>
+          <text x="36" y="261" font-family="Noto Sans JP, sans-serif" font-size="11.5" fill="#475569">Keep×Stock ⇄ Notebook外部書庫</text>
 
           <!-- Crystal Buffer & GAS -->
           <rect x="255" y="192" width="210" height="86" rx="8" fill="#EBF2FA" stroke="#1D4E89" stroke-width="1.8"/>
           <text x="271" y="217" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="600" fill="#103766">GAS自律エンジン群</text>
-          <text x="271" y="240" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#334155">Crystal Dispatcher（毎分中継）</text>
-          <text x="271" y="261" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">Sync / Archive / 再浮上 / 音読</text>
+          <text x="271" y="240" font-family="Noto Sans JP, sans-serif" font-size="12" fill="#334155">Crystal Dispatcher（5分周期中継）</text>
+          <text x="271" y="261" font-family="Noto Sans JP, sans-serif" font-size="11.5" fill="#475569">Sync / Archive / 再浮上 / 受け渡し検知</text>
 
           <!-- Notion & Context Bridge -->
           <rect x="490" y="192" width="210" height="86" rx="8" fill="#EAF5F4" stroke="#0F766E" stroke-width="1.8"/>
@@ -575,8 +615,8 @@ ul.clean-list li::before {
           <!-- Bottom Row: Output & Living Field -->
           <!-- Discord 3 Servers -->
           <rect x="20" y="330" width="325" height="82" rx="8" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.5"/>
-          <text x="36" y="355" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="600" fill="#103766">Discord 思考結晶アーカイブ（3サーバー・29ch）</text>
-          <text x="36" y="378" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#334155">事業・経営（8ch）／ 知的探究（10ch）／ 学習（11ch）</text>
+          <text x="36" y="355" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="600" fill="#103766">Discord 思考結晶アーカイブ（3サーバー・30ch）</text>
+          <text x="36" y="378" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#334155">事業・経営（8ch）／ 知的探究（10ch）／ 学習（12ch）</text>
           <text x="36" y="398" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#475569">タイムカプセル時間差再浮上で異分野シナプスを誘発</text>
 
           <!-- Notion & Real Field -->
@@ -619,8 +659,8 @@ ul.clean-list li::before {
             <td>Ark</td>
             <td>個人思考脳（Why / What）。思索・知的探究・多言語音読・個人会計・全体統治を担う思想の源泉。</td>
             <td>制御1（<span class="code-inline">[00_MCP]</span>）＋実行12（経営伴走・会計・学習支援・音読・数理・人文・共創ラボ等）の計13コックピット。</td>
-            <td>Gemini定期タスク15本、GASパイプライン群、Keep×ToDo×Stock、Crystal_Buffer、Windows音源バッチ。</td>
-            <td>Bridgeの知識ストックを閲覧専用でオンデマンド参照。Astrolabeへは週次レポートやハンドブックを供給。</td>
+            <td>Gemini定期タスク23本（＋単発枠）、GAS/バッチ11系統（外部受け渡し検知含む）、Keep×ToDo×Stock、Gemini Notebook（外部書庫・表現スタジオ）、Crystal_Buffer、Windows音源バッチ。</td>
+            <td>Bridgeの知識ストックを閲覧専用でオンデマンド参照。Astrolabeへは週次レポートやハンドブックを供給。全体地図と次世代向け羅針盤の間は片道フィルター×薄いガラスで逆流を遮断。</td>
           </tr>
           <tr>
             <td>Bridge</td>
@@ -633,7 +673,7 @@ ul.clean-list li::before {
             <td>Astrolabe</td>
             <td>次世代学習OS。若き探究者が自ら計画と理解を統治するための自律学習・思考伴走環境。</td>
             <td>戦略参謀AI（<strong>Compass</strong>）と科目探究AI（<strong>Sextant</strong>）の2大専任メンター構成。</td>
-            <td>Notion（進捗ハブ・知の武器庫・課題DB）、毎朝GASによる学習コンパス配信、Discord全11ch。</td>
+            <td>Notion（進捗ハブ・知の武器庫・課題DB）、毎朝GASによる学習コンパス配信、Discord全12ch。定時観測・思考スポットライト・節目の構造化の3層伴走に加え、単元鳥瞰マップとPull型深掘り資料の二段構えを運用。</td>
             <td>大人向けチャンネルと完全分離。誤爆防止ガードにより、指定時のみ学習者向けVaultへ結晶を届ける。</td>
           </tr>
         </tbody>
@@ -671,7 +711,7 @@ ul.clean-list li::before {
       <div class="strip-accent">
         <h3>感覚器官：GASとスクリプト</h3>
         <p>
-          Notionの進捗同期、法人データの集約、Discordへの毎分中継、過去結晶のアーカイブと再浮上など、定型的な収集・配膳を裏側で非同期に実行します。コード自体は状態を持たず、すべてスプレッドシート台帳から動的に読み込みます。
+          Notionの進捗同期、法人データの集約、Discordへの5分周期中継（直接送信先行＋エラー耐性設計）、外部受け渡しフォルダの自動検知、過去結晶のアーカイブと再浮上など、定型的な収集・配膳を裏側で非同期に実行します。コード自体は状態を持たず、すべてスプレッドシート台帳から動的に読み込みます。
         </p>
       </div>
       <div class="strip-teal">
@@ -748,11 +788,11 @@ ul.clean-list li::before {
 
           <!-- Continuous pulse bar at bottom -->
           <line x1="36" y1="344" x2="684" y2="344" stroke="#1D4E89" stroke-width="1.5" stroke-dasharray="3 5"/>
-          <text x="360" y="335" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#103766">EVERY 1 MIN : Crystal Dispatcher（Discord 29ch 自動中継 ＆ Notion武器庫 自動同期）</text>
+          <text x="360" y="335" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#103766">EVERY 5 MIN : Crystal Dispatcher（Discord 30ch中継 ＆ Notion同期）／ EVERY 1H : 受け渡し検知</text>
         </svg>
       </div>
       <figcaption>
-        Ark・Bridge・Astrolabeを貫く日次・週次の非同期パイプライン。毎分稼働する思考結晶ディスパッチャが、すべての対話から生まれた知見を遅延なく外部記憶へ届ける。
+        Ark・Bridge・Astrolabeを貫く日次・週次の非同期パイプライン。5分周期で稼働する思考結晶ディスパッチャが、すべての対話から生まれた知見を遅延なく外部記憶へ届ける。
       </figcaption>
     </figure>
   </section>
@@ -800,9 +840,10 @@ ul.clean-list li::before {
       </p>
       <ul class="clean-list">
         <li><strong>L1（局所構造化）</strong>：議論の節目で前回起点からの純増差分だけを刻印し、再利用すべき知見はGoogle Keep（4大ラベルのみ）へ一次保存。</li>
-        <li><strong>L2（相転移カプセル）</strong>：負荷が高まったスレッドを無劣化の3部構成シード（不変量・運用コア・再バインド手順）に凝縮し、新世代スレッドへ軽やかに移行。</li>
+        <li><strong>L2（相転移カプセル）</strong>：負荷が高まったスレッドを無劣化の3部構成シード（不変量・運用コア・再バインド手順）に凝縮し、新世代スレッドへ軽やかに移行（全13コックピットでGen N表記へ統一。1〜2回目の自動圧縮は正本再照合で続行可能とし、劣化や節目でのみ相転移する切り離し運用を採用）。</li>
         <li><strong>L3（大域知恵化・2段階WAL）</strong>：現場で生まれた普遍的なルールは即座に正本を単発編集せず、未反映キューに一時保持して週次総点検で一括コミット。</li>
         <li><strong>時間差再浮上（Time-Capsule）</strong>：Discordへ蓄積された過去の思考結晶を毎日早朝にランダム再浮上させ、異なる分野の記憶を時間を超えて再結合。</li>
+        <li><strong>外部書庫と低負荷BCPの3本柱</strong>：判断軸はArkが握りつつ、重い一次資産の横断検索・表現はGemini Notebookへ分離統合。さらに単一基盤障害や万一の引き継ぎに備え、セカンダリクラウドへの隔週バックアップ・A4 1枚の紙の引き継ぎ書・GitHub公開設計図の3本柱で回復経路を分散。</li>
       </ul>
     </div>
   </section>
@@ -856,7 +897,7 @@ ul.clean-list li::before {
             <td class="num-cell">[E2]</td>
             <td>引き算による自走化（ブートローダー）</td>
             <td>過剰なルールやツールを剪定し、初期構築後に主権を相手へ完全移譲する。</td>
-            <td>90日自走化パッケージ、8割ストップ規律、ステートレスGASによる低TCO保守。</td>
+            <td>土台の調律、8割ストップ規律、ステートレスGASによる低TCO保守。</td>
           </tr>
           <tr>
             <td class="num-cell">[E3]</td>
@@ -880,7 +921,7 @@ ul.clean-list li::before {
             <td class="num-cell">[E6]</td>
             <td>非同期の外部記憶と時間差再結合</td>
             <td>疎結合バッファで思考の揮発を防ぎ、数日〜数年後の時間差で異分野知見を結合。</td>
-            <td>Crystal_Buffer ⇄ Archive、Time-Capsule再浮上エンジン、Keep×Stock二重脳代謝。</td>
+            <td>Crystal_Buffer ⇄ Archive、Time-Capsule再浮上エンジン、Keep×Stock二重脳代謝、Gemini Notebook外部書庫、低負荷BCP 3本柱。</td>
           </tr>
           <tr>
             <td class="num-cell">[E7]</td>
@@ -900,6 +941,20 @@ ul.clean-list li::before {
     </blockquote>
     <cite>Ark / Bridge / Astrolabe 共創OS 基本設計思想より構成</cite>
   </aside>
+
+
+  <!-- Public 3-Pillar Navigation Footer -->
+  <footer class="pillars-footer" aria-label="公開3本柱および関連リンク">
+    <h3>公開3本柱（Ark × Bridge × Astrolabe）</h3>
+    <ol class="pillars-list">
+      <li><strong>1. 構造の仕様書</strong>：本ページ（全体概要ビジュアル版） ＆ <a href="https://github.com/Kazushige-0205/ark-ecosystem-blueprint/blob/main/ark_bridge_astrolabe_technical_spec.md" target="_blank" rel="noopener">技術仕様書本文（Markdown）</a></li>
+      <li><strong>2. 暮らしの思想メモ</strong>：<a href="./living_map_note.html">living_map_note.html</a></li>
+      <li><strong>3. 1年間の実践ノート v1.0（2027-01-01 確定版）</strong>：<a href="./coevolution_practice_note.html">coevolution_practice_note.html</a></li>
+    </ol>
+    <p class="pillars-sub">
+      関連公開アセット：<a href="./science_thinking_chart.html">理数思考の海図（science_thinking_chart.html）</a> ／ <a href="https://github.com/Kazushige-0205/ark-ecosystem-blueprint" target="_blank" rel="noopener">GitHub リポジトリ（ark-ecosystem-blueprint）</a>
+    </p>
+  </footer>
 
 </main>
 </body>
