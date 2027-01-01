@@ -7,7 +7,7 @@
 
 1. **構造の仕様書（GitHub 設計図トップ）**
    - [ark-ecosystem-blueprint トップページ](https://kazushige-0205.github.io/ark-ecosystem-blueprint/)
-   - 技術仕様書本文（Markdown）：[`ark_bridge_astrolabe_technical_spec.md`](./ark_bridge_astrolabe_technical_spec.md)
+   - 技術仕様書本文（Markdown）：[ark_bridge_astrolabe_technical_spec.md](https://github.com/Kazushige-0205/ark-ecosystem-blueprint/blob/main/ark_bridge_astrolabe_technical_spec.md)
 2. **暮らしの思想メモ（Living Map Note）**
    - [living_map_note.html](https://kazushige-0205.github.io/ark-ecosystem-blueprint/living_map_note.html)
 3. **1年間の実践ノート v1.0（2027-01-01 確定版）**
@@ -16,6 +16,7 @@
 ## 関連公開アセット
 
 - **理数思考の海図**：[science_thinking_chart.html](https://kazushige-0205.github.io/ark-ecosystem-blueprint/science_thinking_chart.html)
+- **分野横断ミニ教科書（公開書棚）**：[02_分野横断_ミニ教科書（Google Drive）](https://drive.google.com/drive/folders/1OMoZg96paNPcikxU12pVPPToqFSBLI4s)
 
 ## 設計の基本姿勢
 
