@@ -10,7 +10,7 @@
    - 技術仕様書本文（Markdown）：[ark_bridge_astrolabe_technical_spec.md](https://github.com/Kazushige-0205/ark-ecosystem-blueprint/blob/main/ark_bridge_astrolabe_technical_spec.md)
 2. **暮らしの思想メモ（Living Map Note）**
    - [living_map_note.html](https://kazushige-0205.github.io/ark-ecosystem-blueprint/living_map_note.html)
-3. **1年間の実践ノート v1.0（2027-01-01 確定版）**
+3. **1年間の実践ノート v1.0**
    - [coevolution_practice_note.html](https://kazushige-0205.github.io/ark-ecosystem-blueprint/coevolution_practice_note.html)
 
 ## 関連公開アセット
