@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIとの1年間の共進化と「人間が舵を取る設計」―― 思考をシンクロさせ続ける仕組みと、5つの領域での実践ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Balanced · Technical Practice & Co-evolution Note · Headline + Deck + Positioning Strip · 3-Chapter causal arc (Ch1 Sync Architecture -> Ch2 5 Domains & Cross-Domain Chain -> Ch3 Significance & 3 Open Questions) · Shippori Mincho + Noto Sans JP + IBM Plex Mono · Cool Sage Mist (#F4F6F4) + Deep Forest (#1B4332) + Warm Brass (#634928) · 0px radius · KPI Strip emphasis · 3 Inline SVG architecture/metabolism/synapse diagrams */
+
+:root {
+  --paper: #F4F6F4;
+  --paper-band: #E8EEEA;
+  --ink: #161B18;
+  --ink2: #2E3632;
+  --mute: #4A544E;
+  --hair: #CFD7D2;
+  --accent: #2D5A4C;
+  --accent-text: #1B4332;
+  --accent-2: #8C6D46;
+  --accent-2-text: #634928;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+  font-size: 16.5px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding: 68px var(--pad-x) 92px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+/* Header & Hero */
+.hero-block {
+  grid-column: 1 / -1;
+}
+
+h1 {
+  font-family: 'Shippori Mincho', 'Noto Serif CJK JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  font-weight: 500;
+  font-size: clamp(28px, 3.6vw, 46px);
+  line-height: 1.34;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: pretty;
+  max-width: 28em;
+}
+
+.deck {
+  margin-top: 22px;
+  max-width: 46rem;
+  font-size: 16.5px;
+  line-height: 1.88;
+  color: var(--ink2);
+}
+
+.positioning-note {
+  margin-top: 26px;
+  padding: 16px 0 16px 20px;
+  border-left: 2px solid var(--accent);
+  max-width: 48rem;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--mute);
+}
+
+.positioning-note a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Sections */
+.sec {
+  grid-column: 1 / -1;
+  margin-top: 88px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.sec-sub {
+  grid-column: 1 / -1;
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+h2 {
+  font-family: 'Shippori Mincho', 'Noto Serif CJK JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  font-weight: 500;
+  font-size: clamp(24px, 2.8vw, 35px);
+  line-height: 1.36;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+h3 {
+  font-family: 'Shippori Mincho', 'Noto Serif CJK JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  font-weight: 600;
+  font-size: 19.5px;
+  line-height: 1.48;
+  color: var(--accent-text);
+  margin-bottom: 12px;
+  text-wrap: pretty;
+}
+
+p {
+  color: var(--ink2);
+  margin-bottom: 18px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.measure {
+  max-width: 44rem;
+}
+
+.split-left {
+  grid-column: 1 / 5;
+}
+
+.split-right {
+  grid-column: 5 / 13;
+}
+
+.full-col {
+  grid-column: 1 / -1;
+}
+
+/* Lists */
+ul.clean-list, ol.num-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.clean-list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 16px;
+  color: var(--ink2);
+}
+
+ul.clean-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 7px;
+  height: 1.5px;
+  background: var(--accent);
+}
+
+ol.num-list {
+  counter-reset: item;
+}
+
+ol.num-list li {
+  counter-increment: item;
+  position: relative;
+  padding-left: 34px;
+  margin-bottom: 24px;
+  color: var(--ink2);
+}
+
+ol.num-list li::before {
+  content: counter(item, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  font-family: 'IBM Plex Mono', 'Noto Sans Mono CJK JP', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.item-lead {
+  display: block;
+  font-family: 'Shippori Mincho', 'Noto Serif CJK JP', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+
+.failure-note {
+  display: block;
+  margin-top: 8px;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-2);
+  font-size: 15px;
+  color: var(--mute);
+}
+
+/* Full-bleed band (max 1) */
+.band {
+  grid-column: 1 / -1;
+  margin-top: 72px;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 52px var(--pad-x);
+  background: var(--paper-band);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+/* Open Multi-Column Strips (0 cards) */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.kpi-item {
+  padding-top: 16px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.kpi-num {
+  font-family: 'IBM Plex Mono', 'Noto Sans Mono CJK JP', monospace;
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.kpi-label {
+  margin-top: 8px;
+  font-family: 'Shippori Mincho', 'Noto Serif CJK JP', serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.kpi-desc {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--mute);
+}
+
+.strip-2 {
+  grid-column: 1 / -1;
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+
+.strip-col {
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+
+.strip-3 {
+  grid-column: 1 / -1;
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.strip-item {
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+
+.strip-item p {
+  font-size: 15px;
+  line-height: 1.78;
+}
+
+/* Open Tables (max 2) */
+.table-wrap {
+  grid-column: 1 / -1;
+  margin-top: 28px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+th {
+  font-family: 'IBM Plex Mono', 'Noto Sans JP', monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--mute);
+  padding: 12px 16px 12px 0;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+td {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+td:first-child {
+  font-family: 'Shippori Mincho', 'Noto Serif CJK JP', serif;
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--ink);
+  min-width: 11em;
+}
+
+tr.highlight-row td {
+  color: var(--ink);
+  background: rgba(45, 90, 76, 0.05);
+}
+
+/* Figures & Diagrams */
+figure {
+  grid-column: 1 / -1;
+  margin: 44px 0 8px;
+}
+
+.fig-title {
+  font-family: 'Shippori Mincho', 'Noto Serif CJK JP', serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--mute);
+}
+
+/* Pull Quote */
+.pull-quote {
+  margin: 32px 0 8px;
+  padding-left: 22px;
+  border-left: 2px solid var(--accent-2);
+  font-family: 'Shippori Mincho', 'Noto Serif CJK JP', serif;
+  font-size: clamp(18.5px, 2.0vw, 22.5px);
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+/* Footer */
+.doc-footer {
+  grid-column: 1 / -1;
+  margin-top: 88px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+.doc-footer a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mono-tag {
+  font-family: 'IBM Plex Mono', 'Noto Sans Mono CJK JP', monospace;
+  font-size: 12px;
+  color: var(--accent-2-text);
+}
+
+/* Responsive (scoped to screen only) */
+@media screen and (max-width: 860px) {
+  .split-left, .split-right {
+    grid-column: 1 / -1;
+  }
+  .split-right {
+    margin-top: 20px;
+  }
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .strip-2, .strip-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .kpi-item, .strip-col, .strip-item { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero-block">
+    <h1>AIとの1年間の共進化と「人間が舵を取る設計」</h1>
+    <p class="deck">
+      すべてをAIに任せて自動化するのではなく、人間が舵を取ることを手放さず、思考をシンクロさせ続けながら日常と仕事を組み立て直してきた1年間の実践ノートです。まず本丸となる「思考をシンクロさせ続ける構造と試行錯誤」（第1章）を整理し、その結果として現在動いている5つの領域の実例とこれからの構想（第2章）、まだ答えが出ていない3つの論点（第3章）を順に記述します。
+    </p>
+    <div class="positioning-note">
+      公開中の<a href="https://kazushige-0205.github.io/ark-ecosystem-blueprint/" target="_blank" rel="noopener noreferrer">GitHub設計図</a>は「構造の仕様書」、<a href="https://kazushige-0205.github.io/ark-ecosystem-blueprint/living_map_note.html" target="_blank" rel="noopener noreferrer">暮らしの思想メモ（living_map_note）</a>は「日々の暮らしの思想メモ」です。本ノートはその間を繋ぐ<strong>「1年間の運用と思考シンクロの裏側」</strong>にあたります。（v1.0 · 2027年1月1日確定版）
+    </div>
+  </header>
+
+  <!-- Chapter 1 -->
+  <section class="sec" id="ch1">
+    <div class="split-left">
+      <h2>思考をシンクロさせ続ける構造と、1年間の試行錯誤</h2>
+    </div>
+    <div class="split-right measure">
+      <p>
+        この1年間で形になってきた仕組みは、最初から今の自動化構造があったわけではありません。<strong>前半（対話中心のチャット期）</strong>に大量の一次資料を読み込み、思想や判断基準、出力の癖を高密度に調律してきた助走がありました。そこに<strong>後半（外部ツール横断・定期実行が可能なタスク実行型の搭載）</strong>という転換点が重なったことで、AIは単なる対話相手から、日々の判断と実践を支える生態系へと一気に相転移しました。
+      </p>
+      <p>
+        現在の運用は「単発の質問」でも「完全自律エージェントへの丸投げ」でもない、<strong>思考シンクロ・代謝型</strong>とでも呼べる中間領域に位置しています。
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>パターン</th>
+            <th>状態の持ち方</th>
+            <th>人間の関与</th>
+            <th>強み</th>
+            <th>限界・崩れやすい点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. 単発チャット</td>
+            <td>都度リセット（文脈なし）</td>
+            <td>毎回プロンプトで説明</td>
+            <td>手軽・導入コストがゼロ</td>
+            <td>思考が蓄積せず、毎回ゼロから説明し直す疲労が出る</td>
+          </tr>
+          <tr>
+            <td>2. カスタム指示・RAG</td>
+            <td>静的ドキュメントを都度検索</td>
+            <td>初期設定中心・受動的</td>
+            <td>規定や知識の参照精度が高い</td>
+            <td>生きた文脈や判断基準の変化に追随しにくい</td>
+          </tr>
+          <tr>
+            <td>3. 完全自律エージェント</td>
+            <td>AI側で状態管理・自動実行</td>
+            <td>目標設定と事後確認のみ</td>
+            <td>処理量と速度が圧倒的</td>
+            <td>現場の微細な違和感や責任境界が抜け落ちやすい</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>4. 本事例（思考シンクロ・代謝型）</td>
+            <td>汎用ツールに軽量な最新状態を置き、領域別スレッドを定期的に世代交代</td>
+            <td>違和感の言語化・最終判断・週次での軌道修正</td>
+            <td>思考の連続性と人間主導の安心感を両立できる</td>
+            <td>設計の初期コストと、人間側が「舵を握り続ける意識」を要する</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-sub">
+      <div class="split-left">
+        <h3>思考をシンクロさせ続ける4つの仕組みと、失敗からの学び</h3>
+        <p style="font-size:14.5px; color:var(--mute);">
+          便利なプロンプトを集めるだけではすぐに破綻しました。現在の運用は、失敗を経て定着した4つの仕組みの組み合わせで成り立っています。
+        </p>
+      </div>
+      <div class="split-right measure">
+        <ol class="num-list">
+          <li>
+            <span class="item-lead">役割ごとの領域分離と、1つの統括ハブ（12＋1構造）</span>
+            すべての話題を1つの長いチャットに詰め込むと、文脈が混濁して精度も速度も落ちます。そこで、事業・経営伴走・経理基盤・教育伴走・語学・理数・人文・知的実験といった役割ごとに実行空間を12個前後に分け、それらを横断して設計やルールを保つ統括空間を1つ置く構成（計13空間・2027年1月時点）に落ち着きました。
+            <span class="failure-note">失敗からの学び：当初はスレッドを長く使い続けようとして文脈が肥大化し、指示の抜け漏れが頻発しました。現在は「スレッドは消耗品」と割り切り、一定期間で要点を凝縮した引き継ぎ文書を作って新しいスレッドへ世代交代させています。</span>
+          </li>
+          <li>
+            <span class="item-lead">軽量循環と3段階の知識代謝</span>
+            日々の対話で生まれた気づきを放置すると流れ去り、逆にすべてを丁寧に文書化しようとすると重くて続きません。<strong>①その場の一時メモ（数秒で残す）→ ②週次・定期の見直しでの整理（不要なものを削る）→ ③基本設計や道具箱への定着</strong>という3段階の代謝サイクルを回しています。
+            <span class="failure-note">失敗からの学び：初期は「何でも自動保存・自動要約」を目指した結果、誰も読み返さない巨大なログの山ができました。以後は「残すこと」より「削って軽量に保つこと」を重視し、引き算の運用へ舵を切っています。</span>
+          </li>
+          <li>
+            <span class="item-lead">「保存」ではなく「発火の起点」としての軽量循環（シナプス的接続）</span>
+            領域を分けることは「サイロ化（分断）」を意味しません。語学・理数・人文を横断する日々の探究や、事業経営・経営伴走、教育伴走の中で生まれる小さな気づき・ヒント・型・アイデアを、負荷の低い軽量循環で継続的にすくい上げています。これらを共通の軽量インデックスや週次の横断俯瞰でゆるやかに繋いでおくことで、ある領域での発見が<strong>発火の起点</strong>となり、シナプスのように接続された別領域へ分野横断で連鎖的な化学反応を起こし続ける構造になっています。
+          </li>
+          <li>
+            <span class="item-lead">モデル特性の役割分担と、人間による「違和感の差し戻し」</span>
+            すべての作業を単一の重いモデルで処理するのではなく、日常の対話・軽量な定型確認・高負荷な構造設計でモデルの役割を分けています。
+            <span class="failure-note">失敗からの学び：AIはもっともらしい文章を返すのが得意なため、人間側が「現場の手触りとわずかに違う」と感じた小さな違和感を放置すると、ズレた設計がそのまま固定化されます。違和感を覚えた瞬間に理由を言語化して差し戻し、設計ルール側を少しずつ書き換える往復が思考シンクロの核心です。</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Figure 1 -->
+    <figure>
+      <div class="fig-title">1つの統括ハブが設計とルールを保ち、12の実行空間を疎結合で束ねる</div>
+      <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="12+1の領域分離と統括ハブ構造図">
+        <rect x="0" y="0" width="720" height="320" fill="#F4F6F4"/>
+        <line x1="360" y1="88" x2="360" y2="128" stroke="#2D5A4C" stroke-width="1.5"/>
+        <line x1="80" y1="128" x2="640" y2="128" stroke="#2D5A4C" stroke-width="1.5"/>
+        <line x1="80" y1="128" x2="80" y2="154" stroke="#2D5A4C" stroke-width="1.5"/>
+        <line x1="220" y1="128" x2="220" y2="154" stroke="#2D5A4C" stroke-width="1.5"/>
+        <line x1="360" y1="128" x2="360" y2="154" stroke="#2D5A4C" stroke-width="1.5"/>
+        <line x1="500" y1="128" x2="500" y2="154" stroke="#2D5A4C" stroke-width="1.5"/>
+        <line x1="640" y1="128" x2="640" y2="154" stroke="#2D5A4C" stroke-width="1.5"/>
+        <rect x="195" y="18" width="330" height="70" fill="#2D5A4C"/>
+        <text x="360" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="16" font-weight="600">統括空間（1）</text>
+        <text x="360" y="71" text-anchor="middle" fill="#E8EEEA" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="13">基本設計・横断俯瞰・世代交代・モデル配分</text>
+        <g>
+          <rect x="16" y="154" width="128" height="92" fill="#E8EEEA" stroke="#2D5A4C" stroke-width="1"/>
+          <text x="80" y="182" text-anchor="middle" fill="#1B4332" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="14.5" font-weight="600">① 自身の活動</text>
+          <text x="80" y="205" text-anchor="middle" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">発信・設計図</text>
+          <text x="80" y="225" text-anchor="middle" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">事業の種・実験</text>
+        </g>
+        <g>
+          <rect x="156" y="154" width="128" height="92" fill="#E8EEEA" stroke="#2D5A4C" stroke-width="1"/>
+          <text x="220" y="182" text-anchor="middle" fill="#1B4332" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="14.5" font-weight="600">② 経営伴走</text>
+          <text x="220" y="205" text-anchor="middle" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">事業経営・計数</text>
+          <text x="220" y="225" text-anchor="middle" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">地域経営伴走</text>
+        </g>
+        <g>
+          <rect x="296" y="154" width="128" height="92" fill="#E8EEEA" stroke="#2D5A4C" stroke-width="1"/>
+          <text x="360" y="182" text-anchor="middle" fill="#1B4332" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="14.5" font-weight="600">③ 自身の探究</text>
+          <text x="360" y="205" text-anchor="middle" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">語学（英・西）</text>
+          <text x="360" y="225" text-anchor="middle" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">理数・人文探究</text>
+        </g>
+        <g>
+          <rect x="436" y="154" width="128" height="92" fill="#E8EEEA" stroke="#2D5A4C" stroke-width="1"/>
+          <text x="500" y="182" text-anchor="middle" fill="#1B4332" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="14.5" font-weight="600">④ 教育伴走</text>
+          <text x="500" y="205" text-anchor="middle" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">次世代の学び</text>
+          <text x="500" y="225" text-anchor="middle" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">逆引き道具箱</text>
+        </g>
+        <g>
+          <rect x="576" y="154" width="128" height="92" fill="#E8EEEA" stroke="#2D5A4C" stroke-width="1"/>
+          <text x="640" y="182" text-anchor="middle" fill="#1B4332" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="14.5" font-weight="600">⑤ 日々の暮らし</text>
+          <text x="640" y="205" text-anchor="middle" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">生活・物理判断</text>
+          <text x="640" y="225" text-anchor="middle" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">安心基盤・BCP</text>
+        </g>
+        <line x1="16" y1="266" x2="704" y2="266" stroke="#8C6D46" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="360" y="294" text-anchor="middle" fill="#634928" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="13">境界分離して併用：法人実務用の独立環境 ／ 学習者本人用の専用伴走環境（個人13空間とデータ境界を分離）</text>
+      </svg>
+      <figcaption>図1：12＋1の領域分離と統括ハブ構造。役割ごとに実行空間を分けることで文脈の混濁を防ぎつつ、統括空間を通じて全体の設計思想を同期します。</figcaption>
+    </figure>
+
+    <!-- Figure 2 -->
+    <figure>
+      <div class="fig-title">軽量循環を発火の起点に、引き算で知を代謝し続ける3段階サイクル</div>
+      <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="軽量循環と3段階の知識代謝サイクル図">
+        <rect x="0" y="0" width="720" height="250" fill="#F4F6F4"/>
+        <rect x="16" y="28" width="202" height="114" fill="#FFFFFF" stroke="#2D5A4C" stroke-width="1.2"/>
+        <text x="32" y="54" fill="#1B4332" font-family="IBM Plex Mono, Noto Sans Mono CJK JP, monospace" font-size="12.5" font-weight="500">STEP 01</text>
+        <text x="32" y="80" fill="#161B18" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="16" font-weight="600">一時メモ（数秒）</text>
+        <text x="32" y="106" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">探究・経営・教育の気づき、</text>
+        <text x="32" y="126" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">違和感・ヒントを即座に捕捉</text>
+        <line x1="218" y1="85" x2="254" y2="85" stroke="#2D5A4C" stroke-width="1.5"/>
+        <polygon points="254,80 264,85 254,90" fill="#2D5A4C"/>
+        <rect x="264" y="28" width="192" height="114" fill="#E8EEEA" stroke="#2D5A4C" stroke-width="1.2"/>
+        <text x="280" y="54" fill="#1B4332" font-family="IBM Plex Mono, Noto Sans Mono CJK JP, monospace" font-size="12.5" font-weight="500">STEP 02</text>
+        <text x="280" y="80" fill="#161B18" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="16" font-weight="600">週次見直し・引き算</text>
+        <text x="280" y="106" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">不要なログを削ぎ落とし、</text>
+        <text x="280" y="126" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">領域をまたぐ型を抽出</text>
+        <line x1="456" y1="85" x2="492" y2="85" stroke="#2D5A4C" stroke-width="1.5"/>
+        <polygon points="492,80 502,85 492,90" fill="#2D5A4C"/>
+        <rect x="502" y="28" width="202" height="114" fill="#2D5A4C"/>
+        <text x="518" y="54" fill="#E8EEEA" font-family="IBM Plex Mono, Noto Sans Mono CJK JP, monospace" font-size="12.5" font-weight="500">STEP 03</text>
+        <text x="518" y="80" fill="#FFFFFF" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="16" font-weight="600">汎用ツール正本へ定着</text>
+        <text x="518" y="106" fill="#E8EEEA" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">基本設計・逆引き道具箱へ昇華</text>
+        <text x="518" y="126" fill="#E8EEEA" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">（どのAIからも参照可能）</text>
+        <path d="M 603 142 L 603 196 L 117 196 L 117 150" fill="none" stroke="#8C6D46" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <polygon points="112,152 117,142 122,152" fill="#8C6D46"/>
+        <rect x="210" y="180" width="300" height="30" fill="#F4F6F4"/>
+        <text x="360" y="200" text-anchor="middle" fill="#634928" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="13" font-weight="500">世代交代（スレッドは消耗品）＆ 別領域への発火</text>
+      </svg>
+      <figcaption>図2：軽量循環と3段階の知識代謝。「残す」ことより「削って軽く保つ」ことで、日々の気づきが別領域へ飛び火する循環を維持します。</figcaption>
+    </figure>
+
+    <div class="sec-sub">
+      <div class="split-left">
+        <h3>汎用ツールを正本（SSOT）にする設計と継続性</h3>
+      </div>
+      <div class="split-right measure">
+        <ul class="clean-list">
+          <li>
+            <strong>汎用ツールを正本（SSOT）に置く</strong>：Google Drive（ドキュメント・スプレッドシート）、Notion、Markdownファイル、GitHub Pagesといった、どのAIからも読み書きでき人間も直接開ける汎用ツールに正本を置いています。AIのチャット履歴は「作業台」と割り切り、資産はすべて汎用ツール側に残します。
+          </li>
+          <li>
+            <strong>低負荷・低コストのレジリエンス</strong>：専用の大型サーバーや複雑な独自基盤は持たず、Google Apps Script（GAS）などの状態を持たない軽量スクリプトで必要な同期だけを自動化しています。壊れても数分で原因が追え、維持コストも最小限に抑えられます。
+          </li>
+          <li>
+            <strong>3層の継続性（BCP）と単一障害点（SPOF）の回避</strong>：日々の運用記録、定期的な見直しチェック、万が一自分が動けなくなっても家族や関係者が現状を把握できる最低限の案内を平時のドキュメントに組み込んでいます。さらに、汎用クラウドへ正本を集約するからこそ、別クラウドへの定期退避や紙1枚の初動導線を組み合わせ、単一障害点（SPOF）を避ける構成をとっています。
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-bleed KPI & Tradeoff Band -->
+  <section class="band" aria-label="システム規模の目安とトレードオフ">
+    <h3 style="color:var(--ink); font-size:21px; margin-bottom:6px;">システム規模の目安（2027年1月時点）</h3>
+    <p style="font-size:14.5px; color:var(--mute); margin-bottom:8px;">
+      2027年1月1日の四半期アップデート時点での実稼働構成です。
+    </p>
+    <div class="kpi-strip">
+      <div class="kpi-item">
+        <div class="kpi-num">13</div>
+        <div class="kpi-label">領域別スペース数</div>
+        <div class="kpi-desc">統括1＋実行12（個人基盤）。さらに法人実務用・学習者本人用の独立環境を境界分離して併用。</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num">23</div>
+        <div class="kpi-label">定期自動配信・見直し</div>
+        <div class="kpi-desc">週次・月次・四半期のリズムで思考の偏りや棚卸し、横断俯瞰を促す仕組み（＋単発タスク2件）。</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num">11</div>
+        <div class="kpi-label">軽量スクリプト（GAS等）</div>
+        <div class="kpi-desc">状態を持たない疎結合の同期・0トークン検知・整理パイプライン群。</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num">12年+</div>
+        <div class="kpi-label">継続参照する実践記録</div>
+        <div class="kpi-desc">外部コミュニティでの12年以上の実践記録と日々のエッセイ・対話ログの厚み。</div>
+      </div>
+    </div>
+
+    <div class="strip-2">
+      <div class="strip-col">
+        <h3>この設計で得られるもの</h3>
+        <ul class="clean-list">
+          <li>文脈の連続性と、分野をまたぐ知の連鎖</li>
+          <li>特定ベンダーに依存しないデータ主権と可搬性</li>
+          <li>判断の納得感と、現場の温度を失わない安心感</li>
+        </ul>
+      </div>
+      <div class="strip-col">
+        <h3>引き受けているコスト・制約</h3>
+        <ul class="clean-list">
+          <li>定期的な棚卸し・世代交代という人間のメンテナンス時間</li>
+          <li>複数ツール（Drive・Notion・GAS等）を繋ぐ最小限の配線設計</li>
+          <li>「すべてをワンクリックで全自動化する」速度感の放棄</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 2 -->
+  <section class="sec" id="ch2">
+    <div class="split-left">
+      <h2>思考シンクロの結果として動いている5つの領域と、これからの構想</h2>
+    </div>
+    <div class="split-right measure">
+      <p>
+        第1章で述べた構造のうち、領域分離・軽量循環・汎用ツールへの正本配置・GAS等による軽量連携といった<strong>約8割は「型」として他の人にも転用・再現が可能</strong>だと考えています。
+      </p>
+      <p>
+        一方で、その仕組みが生きた手触りを持つかどうかは、残りの<strong>約2割――20年以上（2005年〜）にわたるコミュニティ運営や事業・暮らしの現場で培ってきた判断基準と「違和感に気づく目」</strong>という人間側の土壌にかかっています。とりわけ大きいのは、本来デジタル化が難しい心や現場の手触り・迷いまで含め、極めて細かい粒度の一次情報を多岐にわたり記録し続け、AIへ手渡せる状態で持っていた点です。型と土壌が噛み合った結果として、次の5つの領域が動いています。
+      </p>
+    </div>
+
+    <!-- Figure 3 -->
+    <figure>
+      <div class="fig-title">8割の型と2割の土壌が噛み合い、5つの領域がシナプス状に連鎖する</div>
+      <svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8割の型×2割の土壌から5領域への展開とシナプス連鎖図">
+        <rect x="0" y="0" width="720" height="340" fill="#F4F6F4"/>
+        <rect x="16" y="16" width="332" height="82" fill="#E8EEEA" stroke="#2D5A4C" stroke-width="1.3"/>
+        <text x="34" y="44" fill="#1B4332" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="16" font-weight="600">8割の型（再現・転用可能）</text>
+        <text x="34" y="68" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">領域分離・軽量循環・汎用ツールSSOT・GAS連携</text>
+        <text x="34" y="86" fill="#4A544E" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12">構造と配線として他者へ手渡せる領域</text>
+        <rect x="372" y="16" width="332" height="82" fill="#FFFFFF" stroke="#8C6D46" stroke-width="1.3"/>
+        <text x="390" y="44" fill="#634928" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="16" font-weight="600">2割の土壌（固有の実践）</text>
+        <text x="390" y="68" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12.5">20年超の現場経験・高粒度な一次記録・違和感の目</text>
+        <text x="390" y="86" fill="#4A544E" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12">迷いや手触りまで含めて蓄積してきた判断基準</text>
+        <line x1="182" y1="98" x2="182" y2="122" stroke="#2D5A4C" stroke-width="1.3"/>
+        <line x1="538" y1="98" x2="538" y2="122" stroke="#8C6D46" stroke-width="1.3"/>
+        <line x1="80" y1="122" x2="640" y2="122" stroke="#4A544E" stroke-width="1.2"/>
+        <line x1="80" y1="122" x2="80" y2="144" stroke="#4A544E" stroke-width="1.2"/>
+        <line x1="220" y1="122" x2="220" y2="144" stroke="#4A544E" stroke-width="1.2"/>
+        <line x1="360" y1="122" x2="360" y2="144" stroke="#4A544E" stroke-width="1.2"/>
+        <line x1="500" y1="122" x2="500" y2="144" stroke="#4A544E" stroke-width="1.2"/>
+        <line x1="640" y1="122" x2="640" y2="144" stroke="#4A544E" stroke-width="1.2"/>
+        <rect x="16" y="144" width="128" height="64" fill="#FFFFFF" stroke="#2D5A4C" stroke-width="1.2"/>
+        <text x="80" y="172" text-anchor="middle" fill="#161B18" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="14" font-weight="600">① 自身の活動</text>
+        <text x="80" y="194" text-anchor="middle" fill="#4A544E" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12">事業・コミュニティ</text>
+        <rect x="156" y="144" width="128" height="64" fill="#FFFFFF" stroke="#2D5A4C" stroke-width="1.2"/>
+        <text x="220" y="172" text-anchor="middle" fill="#161B18" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="14" font-weight="600">② 経営伴走</text>
+        <text x="220" y="194" text-anchor="middle" fill="#4A544E" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12">事業経営・地域経営</text>
+        <rect x="296" y="144" width="128" height="64" fill="#E8EEEA" stroke="#2D5A4C" stroke-width="1.5"/>
+        <text x="360" y="172" text-anchor="middle" fill="#1B4332" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="14" font-weight="600">③ 自身の探究</text>
+        <text x="360" y="194" text-anchor="middle" fill="#2E3632" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12">語学・理数・人文</text>
+        <rect x="436" y="144" width="128" height="64" fill="#FFFFFF" stroke="#2D5A4C" stroke-width="1.2"/>
+        <text x="500" y="172" text-anchor="middle" fill="#161B18" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="14" font-weight="600">④ 教育伴走</text>
+        <text x="500" y="194" text-anchor="middle" fill="#4A544E" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12">次世代との学び合い</text>
+        <rect x="576" y="144" width="128" height="64" fill="#FFFFFF" stroke="#2D5A4C" stroke-width="1.2"/>
+        <text x="640" y="172" text-anchor="middle" fill="#161B18" font-family="Shippori Mincho, Noto Serif CJK JP, serif" font-size="14" font-weight="600">⑤ 日々の暮らし</text>
+        <text x="640" y="194" text-anchor="middle" fill="#4A544E" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="12">生活・物理判断</text>
+        <path d="M 360 208 Q 430 258 500 208" fill="none" stroke="#2D5A4C" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M 360 208 Q 290 258 220 208" fill="none" stroke="#2D5A4C" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M 220 208 Q 360 288 500 208" fill="none" stroke="#8C6D46" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <path d="M 80 208 Q 360 315 640 208" fill="none" stroke="#8C6D46" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <path d="M 80 208 Q 220 264 360 208" fill="none" stroke="#2D5A4C" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <path d="M 500 208 Q 570 252 640 208" fill="none" stroke="#2D5A4C" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <rect x="206" y="290" width="308" height="32" fill="#E8EEEA" stroke="#2D5A4C" stroke-width="1"/>
+        <text x="360" y="311" text-anchor="middle" fill="#1B4332" font-family="Noto Sans JP, Noto Sans CJK JP, sans-serif" font-size="13" font-weight="500">軽量循環・横断俯瞰による分野横断の連鎖</text>
+      </svg>
+      <figcaption>図3：5つの領域は独立して並走しているのではなく、軽量循環を媒介に型・視点・問いが双方向に往来するシナプス状のネットワークになっています。</figcaption>
+    </figure>
+
+    <div class="sec-sub">
+      <div class="full-col">
+        <h3>すでに現場で動いている5つの領域（実稼働）</h3>
+      </div>
+      <div class="table-wrap" style="margin-top:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>領域</th>
+              <th>扱っているテーマ</th>
+              <th>AI・ツールと人間の役割分担（実稼働の手触り）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>① 自身の活動<br><span style="font-size:12.5px; color:var(--mute); font-weight:400;">事業・コミュニティ含む</span></td>
+              <td>発信・設計図の公開、コミュニティとの対話、事業の種づくり</td>
+              <td>AIが構造整理・多角的な壁打ち・公開資料の素案を担当。人間が「現場の温度と合っているか」の違和感を差し戻し、最終的な言葉と関係性の舵を取る</td>
+            </tr>
+            <tr>
+              <td>② 経営伴走<br><span style="font-size:12.5px; color:var(--mute); font-weight:400;">事業経営・地域経営含む</span></td>
+              <td>事業体の実務・計数基盤、地域の担い手や経営者との伴走支援</td>
+              <td>共有フォルダの更新をGASの0トークン検知で静かに把握し、AIが論点・試算・手順書を整理。相手への伝え方・約束・責任境界は必ず人間が引き受ける</td>
+            </tr>
+            <tr>
+              <td>③ 自身の探究<br><span style="font-size:12.5px; color:var(--mute); font-weight:400;">語学・理数・人文等</span></td>
+              <td>英語・スペイン語の音読と発信、高校〜大学レベルの理数・人文の再探究</td>
+              <td>日々の軽量循環で気づきや「つまずきの型」を蓄積。思考の海図や6コマ図解の型をAIと共作し、他領域へ展開する発火点にする</td>
+            </tr>
+            <tr>
+              <td>④ 教育伴走<br><span style="font-size:12.5px; color:var(--mute); font-weight:400;">次世代との学び合い</span></td>
+              <td>自律的な学びの支援、単元の俯瞰、進捗の静かな見守り</td>
+              <td>Notion・スプレッドシート・GAS・専用伴走AI（コンパス役）を連携して最新状況を自動同期。答えを教えず手掛かりだけを返す「逆引き道具箱」で主導権を本人に残す</td>
+            </tr>
+            <tr>
+              <td>⑤ 日々の暮らし<br><span style="font-size:12.5px; color:var(--mute); font-weight:400;">生活・物理世界の判断</span></td>
+              <td>家計・契約・住まい・旅・日々の意思決定と安心基盤</td>
+              <td>AIが比較・試算・抜け漏れ確認・緊急時ドキュメントの整理を担い、人間が「見る・立てる・止める・繋ぐ」の4つの手綱で暮らしの選択を引き受ける</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec-sub">
+      <div class="full-col">
+        <h3>領域をまたいで起きている連鎖（シナプス的接続）</h3>
+      </div>
+      <div class="strip-3" style="margin-top:16px;">
+        <div class="strip-item">
+          <h4 style="font-family:'Shippori Mincho','Noto Serif CJK JP',serif; font-size:16.5px; color:var(--ink); margin-bottom:8px;">自身の探究 → 教育・経営伴走</h4>
+          <p>理数や人文の探究で磨いた「詰まりから逆引きする道具箱」や「全体像を俯瞰図解する型」が、そのまま次世代との学び合いや、現場の課題を構造化する伴走ツールへ転用されます。</p>
+        </div>
+        <div class="strip-item">
+          <h4 style="font-family:'Shippori Mincho','Noto Serif CJK JP',serif; font-size:16.5px; color:var(--ink); margin-bottom:8px;">事業・経営伴走 → 教育・暮らし</h4>
+          <p>地域経営や事業伴走で培った「答えを押し付けず、判断の余白と仕組みを残す」設計思想が、教育伴走や日常の意思決定のルールへ還流します。</p>
+        </div>
+        <div class="strip-item">
+          <h4 style="font-family:'Shippori Mincho','Noto Serif CJK JP',serif; font-size:16.5px; color:var(--ink); margin-bottom:8px;">整理・表現の型の即時横展開</h4>
+          <p>ある領域で機能した軽量な記録フォーマットや図解の型が、週次の横断俯瞰を経て語学・理数・人文・実務の複数領域へ一気に広がります。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-sub">
+      <div class="split-left">
+        <h3>「人間が舵を手放さない設計」の手触りが表れている4つの具体ケース</h3>
+      </div>
+      <div class="split-right measure">
+        <ol class="num-list">
+          <li>
+            <span class="item-lead">「違和感を伝える目」を前提にした設計の更新（①自身の活動・②経営伴走）</span>
+            AIに構成案や業務整理を任せると、一見整っていても「現場の実態より大仰すぎる」「関係者の温度感とわずかにズレる」出力が返ることがよくあります。この運用ではAIの出力を完成品とみなさず、人間が覚えた小さな違和感をその場で言語化して差し戻します。単なる文章修正で終わらせず、「なぜズレたのか」を設計ルールや前提メモ側へフィードバックし続けることで、AI側の解像度が現場に近づいていきます。
+          </li>
+          <li>
+            <span class="item-lead">「責任を引き受ける境界」があるからこそ成り立つ委任（②経営伴走・⑤日々の暮らし）</span>
+            契約の最終確認、相手への合意形成、暮らしの大きな選択など、判断の結果に責任を負う領域は必ず人間が引き受けます。「AIに任せるか、人間がやるか」の二択ではなく、責任境界を明確に引くからこそ、AI側には遠慮なく多角的な試算・反証の提示・リスクの洗い出しを委ねられます。日常の判断では「見る・立てる・止める・繋ぐ」という4つの手綱を人間側が握り続ける設計にしています。
+          </li>
+          <li>
+            <span class="item-lead">Notion・専用伴走AI（コンパス役）・GAS・スプレッドシートの連携と、人間の間合い（④教育伴走・③自身の探究）</span>
+            学びの現場では、日々の取り組みや現在地をNotionやスプレッドシートへ軽く記録しておき、GASが定期的に最新状況をまとめて専用伴走AI（コンパス役）の参照文脈へ静かに同期する循環を組んでいます。これにより、AIは毎回ゼロから状況を尋ねることなく伴走できます。一方で、AIが先回りして答えを教えてしまうと本人の思考が止まるため、つまずいたときに症状から「手掛かりの言葉」だけを返す逆引き道具箱（64道具以上・2027年1月時点）や全体像の図解にとどめ、実際に解く手応えと対話の間合いは人間に残しています。
+          </li>
+          <li>
+            <span class="item-lead">0トークン検知と「静かな見守り」による負荷の最適化（②経営伴走・業務基盤）</span>
+            共有フォルダの更新確認や事務の受け渡しをAIに常時監視させると、コストもノイズも膨らみます。そこで、GASによる0トークンの軽量スクリプトに「変化があったときだけ静かに知らせる」見張り役を任せ、通知が届いた瞬間だけ人間とAIが思考を合わせる構成にしています。ツール・スクリプト・AI・人間のそれぞれの得意領域をいい塩梅で組み合わせることで、無理なく続く運用になっています。
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sec-sub">
+      <div class="split-left">
+        <h3>これから構想・対話していること（構想段階）</h3>
+        <p style="font-size:14.5px; color:var(--mute);">
+          すでに稼働しているものではなく、2027年以降に向けて対話を重ねながら育てている構想です。
+        </p>
+      </div>
+      <div class="split-right measure">
+        <ul class="clean-list">
+          <li>
+            <strong>「歩く速度のまち」と、暮らしの編集室・ビジョン共有の場</strong>：鎌倉を拠点に、地域の暮らし・商い・学び・文化をゆるやかに繋ぎ直す小さな編集室や、異なる立場の人々がビジョンを共有し対話できる場のあり方を模索しています。AIの仕組みそのものを前に出すのではなく、人間が歩く速度で考え、対話できる余白を支える裏方としてテクノロジーをどう添えるかがテーマです。
+          </li>
+          <li>
+            <strong>「8割の型」の他者への展開と検証</strong>：現在個人・小規模チームで回している軽量循環と汎用ツールSSOTの型を、IT専門職ではない実践者や地域の担い手でも無理なく使える形へどこまで削ぎ落とせるか、小さな対話と試行を通じて検証していく予定です。
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 3 -->
+  <section class="sec" id="ch3">
+    <div class="split-left">
+      <h2>この設計が持つ意味合いと、まだ答えが出ていない3つの論点</h2>
+    </div>
+    <div class="split-right measure">
+      <p>
+        生成AIをめぐる議論は、「どれだけ自動化して人を減らせるか」という効率化の軸に寄りやすい傾向があります。一方でこの1年間の実践が示しているのは、特別な専用システムを買わなくても、汎用ツールと軽量スクリプトと対話型AIを組み合わせれば、個人の実践知や現場の判断基準を失わずに、分野をまたいだ知の連鎖を育て続けられるというもうひとつの道筋です。
+      </p>
+      <blockquote class="pull-quote">
+        日々の探究・実務・教育・暮らしを軽量循環で結び直し、人間が舵を握ったまま思考の広がりと深さを増幅させる。
+      </blockquote>
+    </div>
+
+    <div class="sec-sub">
+      <div class="split-left">
+        <h3>構造的な制約と、まだ答えが出ていない3つの論点</h3>
+        <p style="font-size:14.5px; color:var(--mute);">
+          この仕組みは完成形ではありません。運用を続けるなかで見えてきた次の3つは、これから対話を通じて深めていきたいテーマでもあります。
+        </p>
+      </div>
+      <div class="split-right measure">
+        <ol class="num-list">
+          <li>
+            <span class="item-lead">「ちょうどよいメンテナンス負荷」の臨界点はどこか</span>
+            領域分離や定期的な世代交代は思考の鮮度を保つ一方で、人間側のメンテナンス意識を前提とします。忙しさが極まった時期にも崩れず、かつ「自動化しすぎて自分の手触りを失う」こともない、ちょうどよい運用負荷のバランスをどう設計するか。
+          </li>
+          <li>
+            <span class="item-lead">「2割の土壌（違和感を察知する目）」をどう育て、次世代へ手渡すか</span>
+            AIが流暢な答えを即座に出す時代ほど、人間側に「何かおかしい」と立ち止まる感覚が求められます。20年以上の現場経験があって初めて機能している部分を、これから経験を積む世代や他者との共創の中でどう育み、共有できるか。
+          </li>
+          <li>
+            <span class="item-lead">「個に最適化された思考環境」と「他者と開かれた共創」をどう繋ぐか</span>
+            思考シンクロの精度が上がるほど、自分にとって極めて快適な環境になる反面、外から見れば文脈が閉じやすくなります。個人の深い思考を支えながら、他者や地域コミュニティと風通しよく混ざり合うための「翻訳と余白のインターフェース」をどう設計するか。
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer class="doc-footer">
+    <div>
+      公開3本柱：<a href="https://kazushige-0205.github.io/ark-ecosystem-blueprint/" target="_blank" rel="noopener noreferrer">構造の仕様書（GitHub設計図）</a> ／ <a href="https://kazushige-0205.github.io/ark-ecosystem-blueprint/living_map_note.html" target="_blank" rel="noopener noreferrer">暮らしの思想メモ（living_map_note）</a> ／ <a href="https://kazushige-0205.github.io/ark-ecosystem-blueprint/coevolution_practice_note.html" target="_blank" rel="noopener noreferrer">実践ノート（本ページ）</a>
+    </div>
+    <div class="mono-tag">v1.0 · 2027-01-01</div>
+  </footer>
+
+</main>
+</body>
+</html>
